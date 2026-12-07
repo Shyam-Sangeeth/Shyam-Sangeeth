@@ -16,17 +16,14 @@
 <path d="M553 93 V14 H670" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
 <path d="M553 93 V14 H670" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="0.80s" repeatCount="indefinite"/></path>
 <circle cx="670" cy="14" r="3" fill="#070d1c" stroke="#1d3a66" stroke-width="1.5"/>
-<g transform="translate(0 52.5)">
-<path d="M588 60 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
-<path d="M588 60 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.7s" begin="2.35s" repeatCount="indefinite"/></path>
-<path d="M614 150 H720 V165 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
-<path d="M614 150 H720 V165 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="0.40s" repeatCount="indefinite"/></path>
-<path d="M580 190 H700 V270 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
-<path d="M580 190 H700 V270 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.7s" begin="0.45s" repeatCount="indefinite"/></path>
-<path d="M612 90 V104 H700" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
-<path d="M612 90 V104 H700" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.7s" begin="1.35s" repeatCount="indefinite"/></path>
-<circle cx="700" cy="104" r="3" fill="#070d1c" stroke="#1d3a66" stroke-width="1.5"/>
-</g>
+<path d="M588 112.5 H670 V60 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
+<path d="M588 112.5 H670 V60 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.7s" begin="2.35s" repeatCount="indefinite"/></path>
+<path d="M622 165 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
+<path d="M622 165 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="0.40s" repeatCount="indefinite"/></path>
+<path d="M614 202.5 H710 V270 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
+<path d="M614 202.5 H710 V270 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.7s" begin="0.45s" repeatCount="indefinite"/></path>
+<path d="M580 242.5 H690 V375 H750" fill="none" stroke="#1d3a66" stroke-width="1.5"/>
+<path d="M580 242.5 H690 V375 H750" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.0s" begin="1.60s" repeatCount="indefinite"/></path>
 <g transform="translate(0 52.5)">
 <ellipse cx="500" cy="122" rx="172" ry="132" fill="url(#aura)"><animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/></ellipse>
 <path d="M494.0 30.0 Q469.8 18.4 452.3 35.5 Q425.4 32.4 415.6 51.5 Q391.1 56.9 388.3 76.0 Q369.8 87.9 373.9 106.0 Q362.7 122.0 373.9 138.0 Q369.8 156.1 388.3 168.0 Q391.1 187.1 415.6 192.5 Q425.4 211.6 452.3 208.5 Q469.8 225.6 494.0 214.0 Q488.0 168.0 494.0 122.0 Q496.0 76.0 494.0 30.0Z" fill="#0a2350" fill-opacity="0.9" stroke="#5ee6ff" stroke-width="2.2" stroke-linejoin="round" filter="url(#glow)"/>
@@ -160,7 +157,7 @@
 <circle cx="72" cy="276" r="2.5" fill="#eaf2ff"/>
 <polyline points="46,289 56,285 66,287 76,282 86,286 98,283" fill="none" stroke="#5ee6ff" stroke-width="1.2" opacity="0.8"/>
 </g>
-<g transform="translate(0 52.5)">
+<g>
 <rect x="750" y="20" width="220" height="80" rx="10" fill="#0b1833" stroke="#2a5a9a" stroke-width="1.5"/>
 <text x="834" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf2ff">Knob Hub</text>
 <text x="834" y="71" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">ESP32-S3 PC KNOB</text>
@@ -207,5 +204,15 @@
 <rect x="808" y="254" width="13" height="30" rx="2.5" fill="#36d39a" opacity="0.75"/>
 <rect x="758" y="252" width="17" height="34" rx="3.5" fill="none" stroke="#eaf2ff" stroke-width="1.8"><animate attributeName="x" values="758;774;790;806;790;774" dur="4.8s" calcMode="discrete" repeatCount="indefinite"/></rect>
 <rect x="760" y="290" width="61" height="3" rx="1.5" fill="#1d3a66"/>
+<rect x="750" y="335" width="220" height="80" rx="10" fill="#0b1833" stroke="#2a5a9a" stroke-width="1.5"/>
+<text x="834" y="367" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf2ff">Headroom</text>
+<text x="834" y="386" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">CLAUDE CODE USAGE</text>
+<text x="834" y="400" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">TS · VS CODE</text>
+<rect x="760" y="345" width="62" height="60" rx="6" fill="#071226" stroke="#2a5a9a"/>
+<path d="M767 355 H815" stroke="#ffb04d" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M767 396 V390 L778 382 L788 380 L800 368 V396 Z" fill="url(#eq)" opacity="0.28"/>
+<path d="M767 390 L778 382 L788 380 L800 368" fill="none" stroke="#5ee6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.45;0.9;1" dur="4s" repeatCount="indefinite"/></path>
+<path d="M805 365.5 L815 360" fill="none" stroke="#5ee6ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.5"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.45;0.5;0.9;1" dur="4s" repeatCount="indefinite"/></path>
+<circle cx="800" cy="368" r="3.2" fill="#eaf2ff"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.44;0.46;0.9;1" dur="4s" repeatCount="indefinite"/></circle>
 </g>
 </svg>

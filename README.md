@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="projects-banner.svg?v=2" width="100%" alt="Shyam Sangeeth: an electric brain wired to AudioDesk, CastDesk, Knob Hub, Knob Hub Apps, SensorPanel, OmniOS and 5.1 Surround"/>
+<img src="projects-banner.svg?v=3" width="100%" alt="Shyam Sangeeth: an electric brain wired to AudioDesk, CastDesk, Knob Hub, Knob Hub Apps, SensorPanel, OmniOS, Headroom and 5.1 Surround"/>
 
 </div>
 
@@ -15,6 +15,9 @@ A helper for SteelSeries Sonar. For each channel (Game, Media, Aux) you choose w
 
 **[CastDesk](https://github.com/Shyam-Sangeeth/CastDesk)** · *C#, WinForms, WebView2*<br>
 Cast YouTube from your phone to your Windows PC. The phone's YouTube app finds the PC in its Cast menu like a smart TV (CastDesk answers its SSDP and DIAL discovery), and the video plays in YouTube's own TV app, so quality up to 4K, sign-in and the phone's controls all work. It runs in the tray, and updates itself from GitHub releases.
+
+**[Headroom](https://github.com/Shyam-Sangeeth/Headroom)** · *TypeScript, VS Code extension*<br>
+A VS Code extension for Claude Code. It shows how much of your plan's 5-hour and weekly limits is left and how long it lasts at your pace (for the weekly limit, from your usual week), where your tokens go and what they'd cost on the API. It also tracks sessions that a usage limit stopped, and can continue them by itself once the limit resets, in the VS Code panel as well as the terminal.
 
 **[Knob Hub](https://github.com/Shyam-Sangeeth/KnobHub)** · *C (LVGL), C#, ESP32-S3*<br>
 A turnable, touchable PC controller built on the Elecrow CrowPanel 1.28" round knob display. Its firmware, Knob OS, only draws screens; the apps run on the PC as Knob Hub plugins, so a new app needs no firmware update. Apps so far: AudioDesk, Media and Counter.
