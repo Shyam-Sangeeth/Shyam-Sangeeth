@@ -38,10 +38,10 @@ A Microsoft Edge extension that unlocks 5.1 surround audio on Netflix, which nor
 
 |  |  |
 |---|---|
-| **Languages** | JavaScript, TypeScript, Python, C#, C++, Java, C |
-| **Frameworks & Libraries** | Node.js, Express, React, Ant Design, Flask, Bootstrap, Jest, SQLAlchemy, Sequelize |
-| **Databases** | MySQL, MongoDB |
-| **DevOps** | Docker, Kubernetes, Jenkins, Git, CI/CD |
+| **Languages** | <img src="icons/javascript.svg" width="40" height="40" alt="JavaScript" title="JavaScript"> <img src="icons/typescript.svg" width="40" height="40" alt="TypeScript" title="TypeScript"> <img src="icons/python.svg" width="40" height="40" alt="Python" title="Python"> <img src="icons/csharp.svg" width="40" height="40" alt="C#" title="C#"> <img src="icons/cpp.svg" width="40" height="40" alt="C++" title="C++"> <img src="icons/java.svg" width="40" height="40" alt="Java" title="Java"> <img src="icons/c.svg" width="40" height="40" alt="C" title="C"> |
+| **Frameworks & Libraries** | <img src="icons/nodejs.svg" width="40" height="40" alt="Node.js" title="Node.js"> <img src="icons/express.svg" width="40" height="40" alt="Express" title="Express"> <img src="icons/react.svg" width="40" height="40" alt="React" title="React"> <img src="icons/antdesign.svg" width="40" height="40" alt="Ant Design" title="Ant Design"> <img src="icons/flask.svg" width="40" height="40" alt="Flask" title="Flask"> <img src="icons/bootstrap.svg" width="40" height="40" alt="Bootstrap" title="Bootstrap"> <img src="icons/jest.svg" width="40" height="40" alt="Jest" title="Jest"> <img src="icons/sqlalchemy.svg" width="40" height="40" alt="SQLAlchemy" title="SQLAlchemy"> <img src="icons/sequelize.svg" width="40" height="40" alt="Sequelize" title="Sequelize"> |
+| **Databases** | <img src="icons/mysql.svg" width="40" height="40" alt="MySQL" title="MySQL"> <img src="icons/mongodb.svg" width="40" height="40" alt="MongoDB" title="MongoDB"> |
+| **DevOps** | <img src="icons/docker.svg" width="40" height="40" alt="Docker" title="Docker"> <img src="icons/kubernetes.svg" width="40" height="40" alt="Kubernetes" title="Kubernetes"> <img src="icons/jenkins.svg" width="40" height="40" alt="Jenkins" title="Jenkins"> <img src="icons/git.svg" width="40" height="40" alt="Git" title="Git"> |
 
 ## 🌱 Outside Work
 
