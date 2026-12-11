@@ -15,29 +15,41 @@
 
 ## 🚀 Projects
 
-**[AudioDesk](https://github.com/Shyam-Sangeeth/AudioDesk)** · *C#, WPF, Windows*<br>
+**[AudioDesk](https://github.com/Shyam-Sangeeth/AudioDesk)** · *C#, WPF, Windows* <a href="https://github.com/Shyam-Sangeeth/AudioDesk/releases/latest"><img src="badges/audiodesk.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 A helper for SteelSeries Sonar. For each channel (Game, Media, Aux) you choose whether apps go through Sonar for its EQ and effects, or bypass it and play lossless on your real device at its full sample rate, bit depth and channel count. It also adds profiles, presets per device and more control over Sonar.
 
-**[CastDesk](https://github.com/Shyam-Sangeeth/CastDesk)** · *C#, WinForms, WebView2*<br>
+**[CastDesk](https://github.com/Shyam-Sangeeth/CastDesk)** · *C#, WinForms, WebView2* <a href="https://github.com/Shyam-Sangeeth/CastDesk/releases/latest"><img src="badges/castdesk.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 Cast YouTube from your phone to your Windows PC. The phone's YouTube app finds the PC in its Cast menu like a smart TV (CastDesk answers its SSDP and DIAL discovery), and the video plays in YouTube's own TV app, so quality up to 4K, sign-in and the phone's controls all work. It runs in the tray, and updates itself from GitHub releases.
 
-**[Headroom](https://github.com/Shyam-Sangeeth/Headroom)** · *TypeScript, VS Code extension*<br>
+**[Headroom](https://github.com/Shyam-Sangeeth/Headroom)** · *TypeScript, VS Code extension* <a href="https://github.com/Shyam-Sangeeth/Headroom/releases/latest"><img src="badges/headroom.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 A VS Code extension for Claude Code. It shows how much of your plan's 5-hour and weekly limits is left and how long it lasts at your pace, where your tokens go and what they'd cost on the API, and when each chat's cache expires and how full its context window is. It tracks sessions that a usage limit stopped and can continue them by itself once the limit resets, even when it resets early, in the VS Code panel as well as the terminal. If you have several Claude accounts, it shows them side by side and switches Claude Code between them.
 
-**[Knob Hub](https://github.com/Shyam-Sangeeth/KnobHub)** · *C (LVGL), C#, ESP32-S3* · 🚧 in progress<br>
+**[Knob Hub](https://github.com/Shyam-Sangeeth/KnobHub)** · *C (LVGL), C#, ESP32-S3* · 🚧 in progress <a href="https://github.com/Shyam-Sangeeth/KnobHub/releases/latest"><img src="badges/knobhub.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 A turnable, touchable PC controller built on the Elecrow CrowPanel 1.28" round knob display. Its firmware, Knob OS, only draws screens; the apps run on the PC as Knob Hub plugins, so a new app needs no firmware update. Apps so far: AudioDesk, Media, Counter, Displays, Timer and Screen.
 
-**[Knob Hub Apps](https://github.com/Shyam-Sangeeth/KnobHub-Apps)** · *C#, Knob Hub plugins*<br>
+**[Knob Hub Apps](https://github.com/Shyam-Sangeeth/KnobHub-Apps)** · *C#, Knob Hub plugins* <a href="https://github.com/Shyam-Sangeeth/KnobHub-Apps/releases"><img src="badges/knobhub-apps.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 Apps for Knob Hub, currently AudioDesk, Counter, Displays, Timer and Screen. Each one runs on the PC inside Knob Hub and shows its screens on the knob. They're released as `.knobapp` files that Knob Hub's **Add apps** window installs and updates.
 
-**[SensorPanel](https://github.com/Shyam-Sangeeth/SensorPanel)** · *C#, Windows*<br>
+**[SensorPanel](https://github.com/Shyam-Sangeeth/SensorPanel)** · *C#, Windows* <a href="https://github.com/Shyam-Sangeeth/SensorPanel/releases/latest"><img src="badges/sensorpanel.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 Live hardware sensor panels for small screens: CPU, GPU, memory, drive, fan and framerate readings on a 3.5" USB display or an HDMI screen, with an editor to design the panel.
 
-**[OmniOS](https://github.com/Shyam-Sangeeth/OmniOS)** · *C++20, Qt 6 / QML, Arch Linux* · 🚧 in progress<br>
+**[OmniOS](https://github.com/Shyam-Sangeeth/OmniOS)** · *C++20, Qt 6 / QML, Arch Linux* · 🚧 in progress <a href="https://github.com/Shyam-Sangeeth/OmniOS/stargazers"><img src="badges/omnios.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 A gaming operating system built on Arch Linux. It boots from USB into a KDE Plasma desktop with a controller-friendly **Game Mode**, a PS5-style tile launcher that builds your library from `~/Games` and Steam. It runs Linux games natively, Windows games through Steam and Proton, and console games through emulators. It includes its own installer, and the ISO builds in Docker and is tested in QEMU.
 
-**[Netflix 5.1 Surround for Edge](https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix)** · *JavaScript, browser extension*<br>
+**[Netflix 5.1 Surround for Edge](https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix)** · *JavaScript, browser extension* <a href="https://github.com/Shyam-Sangeeth/Edge_5.1_Audio_Netflix/releases/latest"><img src="badges/netflix-51.svg" height="20" align="top" alt="Stars and latest release"></a><br>
 A Microsoft Edge extension that unlocks 5.1 surround audio on Netflix, which normally plays in stereo on desktop, in both the Edge browser and the Windows Netflix app.
+
+## 📊 GitHub Stats
+
+<p align="center">
+<a href="https://github.com/Shyam-Sangeeth?tab=repositories"><img src="cards/stats.svg" width="49%" alt="GitHub stats: public repositories, releases, commits and contributions this year, issues and pull requests"></a> <a href="https://github.com/Shyam-Sangeeth?tab=repositories"><img src="cards/languages.svg" width="49%" alt="Top languages across my projects"></a>
+</p>
+<p align="center">
+<a href="#"><img src="cards/streak.svg" width="99%" alt="Contributions: the total, the current streak and the longest streak"></a>
+</p>
+<p align="center">
+<a href="#"><img src="cards/activity.svg" width="99%" alt="Contributions per week over the last 12 months"></a>
+</p>
 
 ## 🛠️ Tech Stack
 
