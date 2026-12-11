@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 84" width="224" height="84"><title>OmniOS</title><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#0f1f3c" stroke-width="0.6"/></pattern><linearGradient id="eq" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7fff"/><stop offset="1" stop-color="#5ee6ff"/></linearGradient><radialGradient id="aura"><stop offset="0" stop-color="#5ee6ff" stop-opacity="0.28"/><stop offset="1" stop-color="#5ee6ff" stop-opacity="0"/></radialGradient><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(-748 -228)"><rect x="750" y="230" width="220" height="80" rx="10" fill="#0b1833" stroke="#2a5a9a" stroke-width="1.5"/>
+<text x="834" y="262" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf2ff">OmniOS</text>
+<text x="834" y="281" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">ARCH LINUX GAMING OS</text>
+<text x="834" y="295" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">C++ · QT 6 · QML</text>
+<rect x="760" y="254" width="13" height="30" rx="2.5" fill="#2f7fff" opacity="0.75"/>
+<rect x="776" y="254" width="13" height="30" rx="2.5" fill="#b25cff" opacity="0.75"/>
+<rect x="792" y="254" width="13" height="30" rx="2.5" fill="#ff6b6b" opacity="0.75"/>
+<rect x="808" y="254" width="13" height="30" rx="2.5" fill="#36d39a" opacity="0.75"/>
+<rect x="758" y="252" width="17" height="34" rx="3.5" fill="none" stroke="#eaf2ff" stroke-width="1.8"><animate attributeName="x" values="758;774;790;806;790;774" dur="4.8s" calcMode="discrete" repeatCount="indefinite"/></rect>
+<rect x="760" y="290" width="61" height="3" rx="1.5" fill="#1d3a66"/></g></svg>

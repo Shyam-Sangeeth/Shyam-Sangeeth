@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 84" width="224" height="84"><title>Knob Hub Apps</title><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#0f1f3c" stroke-width="0.6"/></pattern><linearGradient id="eq" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7fff"/><stop offset="1" stop-color="#5ee6ff"/></linearGradient><radialGradient id="aura"><stop offset="0" stop-color="#5ee6ff" stop-opacity="0.28"/><stop offset="1" stop-color="#5ee6ff" stop-opacity="0"/></radialGradient><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(-748 -123)"><rect x="750" y="125" width="220" height="80" rx="10" fill="#0b1833" stroke="#2a5a9a" stroke-width="1.5"/>
+<text x="834" y="157" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf2ff">Knob Hub Apps</text>
+<text x="834" y="176" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">APPS FOR THE KNOB</text>
+<text x="834" y="190" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">C# · .KNOBAPP</text>
+<rect x="762" y="135" width="28" height="28" rx="6" fill="#123a6e"/>
+<rect x="768" y="149" width="4" height="8" rx="1" fill="#5ee6ff"/>
+<rect x="774" y="141" width="4" height="16" rx="1" fill="#5ee6ff"/>
+<rect x="780" y="146" width="4" height="11" rx="1" fill="#5ee6ff"/>
+<rect x="794" y="135" width="28" height="28" rx="6" fill="#3a1f5e"/>
+<text x="808" y="154" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#eaf2ff">25</text>
+<rect x="762" y="167" width="28" height="28" rx="6" fill="#5e2a1f"/>
+<path d="M773 174 L782 181 L773 188Z" fill="#ffb04d"/>
+<rect x="794" y="167" width="28" height="28" rx="6" fill="none" stroke="#5ee6ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M808 173 V185 M803 181 L808 186 L813 181" fill="none" stroke="#5ee6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" values="0 -3;0 2;0 -3" dur="1.4s" repeatCount="indefinite"/></path></g></svg>

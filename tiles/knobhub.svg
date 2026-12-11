@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 84" width="224" height="84"><title>Knob Hub</title><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#0f1f3c" stroke-width="0.6"/></pattern><linearGradient id="eq" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7fff"/><stop offset="1" stop-color="#5ee6ff"/></linearGradient><radialGradient id="aura"><stop offset="0" stop-color="#5ee6ff" stop-opacity="0.28"/><stop offset="1" stop-color="#5ee6ff" stop-opacity="0"/></radialGradient><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(-748 -18)"><rect x="750" y="20" width="220" height="80" rx="10" fill="#0b1833" stroke="#2a5a9a" stroke-width="1.5"/>
+<text x="834" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf2ff">Knob Hub</text>
+<text x="834" y="71" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">ESP32-S3 PC KNOB</text>
+<text x="834" y="85" font-family="Consolas, Courier New, monospace" font-size="10" letter-spacing="0.6" fill="#7fa8d9">C · LVGL · C#</text>
+<circle cx="792" cy="60" r="29" fill="none" stroke="#1d3a66" stroke-width="5"/>
+<circle cx="792" cy="60" r="29" fill="none" stroke="#5ee6ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="30 152"><animateTransform attributeName="transform" type="rotate" from="0 792 60" to="360 792 60" dur="5s" repeatCount="indefinite"/></circle>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(0 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(30 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(60 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(90 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(120 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(150 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(180 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(210 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(240 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(270 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(300 792 60)"/>
+<line x1="792" y1="27" x2="792" y2="25" stroke="#7fa8d9" stroke-width="1" transform="rotate(330 792 60)"/>
+<circle cx="792" cy="60" r="21" fill="#071226" stroke="#2a5a9a"/>
+<circle cx="792" cy="60" r="16" fill="none" stroke="#1d3a66" stroke-width="3"/>
+<circle cx="792" cy="60" r="16" fill="none" stroke="#ffb04d" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="65 100" transform="rotate(-90 792 60)"><animate attributeName="stroke-dasharray" values="25 100;80 100;55 100;25 100" dur="5s" repeatCount="indefinite"/></circle>
+<text x="792" y="64" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="700" fill="#eaf2ff">VOL</text></g></svg>

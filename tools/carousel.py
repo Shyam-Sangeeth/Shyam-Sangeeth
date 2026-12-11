@@ -1,4 +1,5 @@
-"""Builds projects-carousel.svg: the banner, then one animated diagram per project, sliding like a carousel.
+"""Builds projects-carousel.svg (the banner, then one animated diagram per project, sliding like a carousel)
+and tiles/*.svg (each banner card on its own, for the clickable tiles under the carousel).
 
 Usage: python tools/carousel.py . [--slides-to <dir>]   (run from the repo folder)
 --slides-to also writes each slide alone (slide-N.svg) for checking the layout.
@@ -414,6 +415,40 @@ def netflix():
 
 SLIDES = [audiodesk, castdesk, headroom, knobhub, knobapps, sensorpanel, omnios, netflix]
 
+# Clickable tiles under the carousel: each is one banner card, cut out with its icon animation.
+TILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'omnios', 'netflix-51']
+CARD_TITLES = {'AudioDesk': 'audiodesk', 'CastDesk': 'castdesk', 'Headroom': 'headroom', 'Knob Hub': 'knobhub',
+               'Knob Hub Apps': 'knobhub-apps', 'SensorPanel': 'sensorpanel', 'OmniOS': 'omnios', '5.1 Surround': 'netflix-51'}
+
+
+def build_tiles(repo, bdefs, bbody):
+    """A banner card starts at its 220x80 rect and runs until the next card's rect or a group tag."""
+    lines = bbody.splitlines()
+    card = re.compile(r'<rect x="(\d+)" y="(\d+)" width="220" height="80"')
+    starts = [i for i, ln in enumerate(lines) if card.match(ln)]
+    out = Path(repo) / 'tiles'
+    out.mkdir(exist_ok=True)
+    made = set()
+    for n, i in enumerate(starts):
+        end = starts[n + 1] if n + 1 < len(starts) else len(lines)
+        block = []
+        for ln in lines[i:end]:
+            if ln.startswith('<g') or ln.startswith('</g>'):
+                break
+            block.append(ln)
+        x, y = map(int, card.match(lines[i]).groups())
+        title = re.search(r'font-size="17" font-weight="700" fill="#eaf2ff">([^<]+)</text>', ''.join(block)).group(1)
+        name = CARD_TITLES[title]
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 84" width="224" height="84">'
+               f'<title>{esc(title)}</title><defs>{bdefs}</defs><g transform="translate({2 - x} {2 - y})">'
+               + '\n'.join(block) + '</g></svg>\n')
+        (out / f'{name}.svg').write_text(svg, encoding='utf-8', newline='\n')
+        made.add(name)
+    missing = set(TILES) - made
+    if missing:
+        raise SystemExit(f'no banner card found for: {", ".join(sorted(missing))}')
+    print(f'{out}: {len(made)} tiles')
+
 
 def banner_parts(path):
     src = Path(path).read_text(encoding='utf-8')
@@ -439,6 +474,7 @@ def keyframes(name, step, n, last_to):
 
 def build(repo, slides_to=None):
     bdefs, bbody = banner_parts(Path(repo) / 'projects-banner.svg')
+    build_tiles(repo, bdefs, bbody)
     defs = bdefs + (f'<pattern id="cg" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" '
                     f'stroke="#0f1f3c" stroke-width="0.6"/></pattern><clipPath id="view"><rect width="{W}" height="{H}"/></clipPath>')
     slides = [f'<g>{frame()}{fn()}</g>' for fn in SLIDES]
