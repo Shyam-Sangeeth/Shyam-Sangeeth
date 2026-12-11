@@ -3,9 +3,12 @@
 The Tech Stack icons in the profile README.
 
 - From [Skill Icons](https://github.com/tandpfun/skill-icons) (dark versions), MIT License, Copyright (c) 2022
-  tandpfun: every icon except the two below.
+  tandpfun: every icon except the five below.
 - `antdesign.svg` and `sqlalchemy.svg`: the logos from [Devicon](https://github.com/devicons/devicon), MIT License,
   Copyright (c) 2015 konpa, placed on the same dark tile as the Skill Icons ones (SQLAlchemy's logo lightened to show
   on it).
+- `espressif.svg`, `platformio.svg` and `lvgl.svg`: the logos from [Simple Icons](https://github.com/simple-icons/simple-icons),
+  CC0 1.0, in their brand colours on the same dark tile (LVGL's logo in white, since its brand colour is near black).
 
-Both licences: https://opensource.org/license/mit. The logos themselves belong to their projects.
+Licences: https://opensource.org/license/mit and https://creativecommons.org/publicdomain/zero/1.0/. The logos
+themselves belong to their projects.
