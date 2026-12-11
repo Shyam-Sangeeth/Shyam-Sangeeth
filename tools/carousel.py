@@ -1,7 +1,8 @@
 """Builds projects-carousel.svg (the banner, then one animated diagram per project, sliding like a carousel)
 and tiles/*.svg (each banner card on its own, for the clickable tiles under the carousel).
 
-Usage: python tools/carousel.py . [--slides-to <dir>]   (run from the repo folder)
+Usage: python tools/carousel.py . [--stats] [--slides-to <dir>]   (run from the repo folder)
+--stats fetches the follower and star counts into tools/stats.json first; without it the saved counts are used.
 --slides-to also writes each slide alone (slide-N.svg) for checking the layout.
 """
 import re
@@ -450,6 +451,44 @@ def build_tiles(repo, bdefs, bbody):
     print(f'{out}: {len(made)} tiles')
 
 
+USER = 'Shyam-Sangeeth'
+STATS = 'tools/stats.json'
+
+
+def fetch_stats():
+    """Followers, and stars on the public repositories the user owns (forks left out), from the GitHub API."""
+    import json, os, urllib.request
+    def get(url):
+        req = urllib.request.Request(url, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'profile-banner'})
+        if os.environ.get('GITHUB_TOKEN'):
+            req.add_header('Authorization', 'Bearer ' + os.environ['GITHUB_TOKEN'])
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    followers = get(f'https://api.github.com/users/{USER}')['followers']
+    stars, page = 0, 1
+    while True:
+        repos = get(f'https://api.github.com/users/{USER}/repos?type=owner&per_page=100&page={page}')
+        stars += sum(r['stargazers_count'] for r in repos if not r['fork'])
+        if len(repos) < 100:
+            break
+        page += 1
+    return {'followers': followers, 'stars': stars}
+
+
+def stats_badges(st):
+    """Two pills under the name on the banner slide."""
+    def pill(x, icon, num, word):
+        return (f'<rect x="{x}" y="350" width="132" height="30" rx="15" fill="{CARD}" stroke="{EDGE}" stroke-width="1.5"/>' + icon
+                + t(x + 38, 370, str(num), size=15, weight=700) + mono(x + 40 + len(str(num)) * 9, 369, word, size=11))
+    star = (f'<path d="M386 355.5 l3.1 6.3 6.9 1 -5 4.9 1.2 6.9 -6.2 -3.3 -6.2 3.3 1.2 -6.9 -5 -4.9 6.9 -1z" fill="{ORANGE}">'
+            f'<animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/></path>')
+    person = (f'<circle cx="530" cy="361" r="4.5" fill="none" stroke="{CYAN}" stroke-width="1.8"/>'
+              f'<path d="M521.5 375 a8.5 7 0 0 1 17 0" fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round"/>')
+    s_word = 'star' if st['stars'] == 1 else 'stars'
+    f_word = 'follower' if st['followers'] == 1 else 'followers'
+    return pill(362, star, st['stars'], s_word) + pill(506, person, st['followers'], f_word)
+
+
 def banner_parts(path):
     src = Path(path).read_text(encoding='utf-8')
     inner = re.search(r'<svg[^>]*>(.*)</svg>', src, re.S).group(1).strip()
@@ -472,9 +511,18 @@ def keyframes(name, step, n, last_to):
     return f'@keyframes {name}{{{"".join(lines)}}}', total
 
 
-def build(repo, slides_to=None):
+def build(repo, slides_to=None, fetch=False):
     bdefs, bbody = banner_parts(Path(repo) / 'projects-banner.svg')
     build_tiles(repo, bdefs, bbody)
+    import json
+    stats_file = Path(repo) / STATS
+    if fetch:
+        stats = fetch_stats()
+        stats_file.write_text(json.dumps(stats, indent=2) + '\n', encoding='utf-8', newline='\n')
+    else:
+        stats = json.loads(stats_file.read_text(encoding='utf-8'))
+    print(f'stats: {stats["stars"]} stars, {stats["followers"]} followers')
+    bbody += stats_badges(stats)
     defs = bdefs + (f'<pattern id="cg" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" '
                     f'stroke="#0f1f3c" stroke-width="0.6"/></pattern><clipPath id="view"><rect width="{W}" height="{H}"/></clipPath>')
     slides = [f'<g>{frame()}{fn()}</g>' for fn in SLIDES]
@@ -510,4 +558,4 @@ if __name__ == '__main__':
     to = None
     if '--slides-to' in args:
         to = args[args.index('--slides-to') + 1]
-    build(args[0], to)
+    build(args[0], to, fetch='--stats' in args)
