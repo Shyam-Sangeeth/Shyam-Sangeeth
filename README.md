@@ -46,4 +46,4 @@ A Microsoft Edge extension that unlocks 5.1 surround audio on Netflix, which nor
 ## 🌱 Outside Work
 
 - 👀 Interested in PC audio, IoT, game development and OS development
-- 🎮 Currently building AudioDesk, Knob Hub and OmniOS
+- 🎮 Currently building Knob Hub and OmniOS
