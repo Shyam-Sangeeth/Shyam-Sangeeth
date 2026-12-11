@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="projects-banner.svg?v=3" width="100%" alt="Shyam Sangeeth: an electric brain wired to AudioDesk, CastDesk, Knob Hub, Knob Hub Apps, SensorPanel, OmniOS, Headroom and 5.1 Surround"/>
+<img src="projects-carousel.svg" width="100%" alt="Shyam Sangeeth: an electric brain wired to his projects, then a slide for each one (AudioDesk, CastDesk, Headroom, Knob Hub, Knob Hub Apps, SensorPanel, OmniOS and Netflix 5.1 Surround) with an animated diagram of how it works"/>
 
 </div>
 
@@ -20,10 +20,10 @@ Cast YouTube from your phone to your Windows PC. The phone's YouTube app finds t
 A VS Code extension for Claude Code. It shows how much of your plan's 5-hour and weekly limits is left and how long it lasts at your pace, where your tokens go and what they'd cost on the API, and when each chat's cache expires and how full its context window is. It tracks sessions that a usage limit stopped and can continue them by itself once the limit resets, even when it resets early, in the VS Code panel as well as the terminal. If you have several Claude accounts, it shows them side by side and switches Claude Code between them.
 
 **[Knob Hub](https://github.com/Shyam-Sangeeth/KnobHub)** · *C (LVGL), C#, ESP32-S3* · 🚧 in progress<br>
-A turnable, touchable PC controller built on the Elecrow CrowPanel 1.28" round knob display. Its firmware, Knob OS, only draws screens; the apps run on the PC as Knob Hub plugins, so a new app needs no firmware update. Apps so far: AudioDesk, Media and Counter.
+A turnable, touchable PC controller built on the Elecrow CrowPanel 1.28" round knob display. Its firmware, Knob OS, only draws screens; the apps run on the PC as Knob Hub plugins, so a new app needs no firmware update. Apps so far: AudioDesk, Media, Counter, Displays, Timer and Screen.
 
 **[Knob Hub Apps](https://github.com/Shyam-Sangeeth/KnobHub-Apps)** · *C#, Knob Hub plugins*<br>
-Apps for Knob Hub, currently AudioDesk and Counter. Each one runs on the PC inside Knob Hub and shows its screens on the knob. They're released as `.knobapp` files that Knob Hub's **Add apps** window installs and updates.
+Apps for Knob Hub, currently AudioDesk, Counter, Displays, Timer and Screen. Each one runs on the PC inside Knob Hub and shows its screens on the knob. They're released as `.knobapp` files that Knob Hub's **Add apps** window installs and updates.
 
 **[SensorPanel](https://github.com/Shyam-Sangeeth/SensorPanel)** · *C#, Windows*<br>
 Live hardware sensor panels for small screens: CPU, GPU, memory, drive, fan and framerate readings on a 3.5" USB display or an HDMI screen, with an editor to design the panel.
