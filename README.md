@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="projects-carousel.svg" width="100%" alt="Shyam Sangeeth: an electric brain wired to his projects, then a slide for each one (AudioDesk, CastDesk, Headroom, Knob Hub, Knob Hub Apps, SensorPanel, OmniOS and Netflix 5.1 Surround) with an animated diagram of how it works"/>
+<a href="#"><img src="projects-carousel.svg" width="100%" alt="Shyam Sangeeth: an electric brain wired to his projects, then a slide for each one (AudioDesk, CastDesk, Headroom, Knob Hub, Knob Hub Apps, SensorPanel, OmniOS and Netflix 5.1 Surround) with an animated diagram of how it works"/></a>
 
 <p align="center">
 <a href="https://github.com/Shyam-Sangeeth/AudioDesk"><img src="tiles/audiodesk.svg" width="190" alt="AudioDesk" title="AudioDesk"></a> <a href="https://github.com/Shyam-Sangeeth/CastDesk"><img src="tiles/castdesk.svg" width="190" alt="CastDesk" title="CastDesk"></a> <a href="https://github.com/Shyam-Sangeeth/Headroom"><img src="tiles/headroom.svg" width="190" alt="Headroom" title="Headroom"></a> <a href="https://github.com/Shyam-Sangeeth/KnobHub"><img src="tiles/knobhub.svg" width="190" alt="Knob Hub" title="Knob Hub"></a><br>
