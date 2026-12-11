@@ -57,7 +57,7 @@ A Microsoft Edge extension that turns on 5.1 surround audio on Netflix, which no
 <tr><td>Embedded</td><td><img src="icons/espressif.svg" width="40" height="40" alt="ESP32" title="ESP32"> <img src="icons/platformio.svg" width="40" height="40" alt="PlatformIO" title="PlatformIO"> <img src="icons/lvgl.svg" width="40" height="40" alt="LVGL" title="LVGL"></td></tr>
 </table>
 
-## Outside work
+## 🌱 Outside work
 
-- Interested in PC audio, IoT, game development and OS development
-- Currently building Knob Hub and OmniOS
+- 👀 Interested in PC audio, IoT, game development and OS development
+- 🎮 Currently building Knob Hub and OmniOS
