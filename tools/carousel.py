@@ -61,7 +61,7 @@ ICONS = {
 PROJECTS = [('AudioDesk', 'AudioDesk', 'audio', 'Sonar helper'), ('CastDesk', 'CastDesk', 'cast', 'YouTube to your PC'),
             ('Headroom', 'Headroom', 'gauge', 'Claude Code usage'), ('Knob Hub', 'KnobHub', 'knob', 'ESP32-S3 PC knob'),
             ('Knob Hub Apps', 'KnobHub-Apps', 'grid', 'Apps for the knob'), ('SensorPanel', 'SensorPanel', 'activity', 'PC sensor screens'),
-            ('Leftovers', 'Leftovers', 'folder', 'Uninstalled apps\' folders'),
+            ('Leftovers', 'Leftovers', 'folder', 'Old app folders'),
             ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Edge_5.1_Audio_Netflix', 'speaker', 'Netflix in Edge')]
 TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'leftovers', 'omnios', 'netflix-51']
 
