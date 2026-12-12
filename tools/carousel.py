@@ -49,6 +49,8 @@ ICONS = {
     'check': ['M20 6 9 17l-5-5'],
     'star': ['M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'],
     'file': ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z', 'M14 2v4a2 2 0 0 0 2 2h4'],
+    'folder': ['M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'],
+    'trash': ['M3 6h18', 'M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6', 'M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'],
     'puzzle': ['M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414'
                'L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0'
                'L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414'
@@ -59,8 +61,9 @@ ICONS = {
 PROJECTS = [('AudioDesk', 'AudioDesk', 'audio', 'Sonar helper'), ('CastDesk', 'CastDesk', 'cast', 'YouTube to your PC'),
             ('Headroom', 'Headroom', 'gauge', 'Claude Code usage'), ('Knob Hub', 'KnobHub', 'knob', 'ESP32-S3 PC knob'),
             ('Knob Hub Apps', 'KnobHub-Apps', 'grid', 'Apps for the knob'), ('SensorPanel', 'SensorPanel', 'activity', 'PC sensor screens'),
+            ('Leftovers', 'Leftovers', 'folder', 'Uninstalled apps\' folders'),
             ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Edge_5.1_Audio_Netflix', 'speaker', 'Netflix in Edge')]
-TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'omnios', 'netflix-51']
+TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'leftovers', 'omnios', 'netflix-51']
 
 
 def esc(s):
@@ -372,6 +375,49 @@ def sensorpanel():
     return s
 
 
+# ---------------------------------------------------------------- Leftovers
+def leftovers():
+    s = header('Leftovers', 'C# · WPF · Windows',
+               'Finds the folders uninstalled apps left behind, and moves only the ones you tick to the Recycle Bin')
+    s += card(48, 152, 208, 240)
+    s += title_in(64, 180, 'Every folder in')
+    roots = ('AppData\\Roaming', 'AppData\\Local', 'AppData\\LocalLow', 'ProgramData', 'Program Files', 'Program Files (x86)')
+    s += (f'<g><rect x="60" y="194" width="184" height="28" rx="6" fill="{RAISED}"/><rect x="60" y="200" width="2" height="16" rx="1" fill="{AMBER}"/>'
+          f'<animateTransform attributeName="transform" type="translate" values="{";".join(f"0 {i * 30}" for i in range(6))};0 0" '
+          f'keyTimes="{";".join(f"{i / 6:.3f}" for i in range(6))};1" calcMode="discrete" dur="6s" repeatCount="indefinite"/></g>')
+    for i, name in enumerate(roots):
+        y = 212 + i * 30
+        s += icon('folder', 72, y - 12, 14, MUTED) + mono(94, y, name, fill=SEC)
+    s += wire('M256 272 H296', 1.8)
+    s += card(296, 168, 196, 208)
+    s += title_in(312, 196, 'Leftovers') + mono(312, 216, 'what still uses it?')
+    for i, name in enumerate(('Installed apps', 'Store apps', 'Running programs', 'Services, startup', 'Shortcuts, PATH')):
+        y = 248 + i * 24
+        s += f'<circle cx="316" cy="{y - 4}" r="3" fill="{MUTED}"/>' + t(328, y, name, size=13)
+    s += wire('M492 272 H532', 1.8, -0.6)
+    s += card(532, 144, 300, 248)
+    s += title_in(548, 172, 'Sorted into groups')
+    groups = (('Left by uninstalled apps', 'nothing uses it for 30 days', '9.1 GB', True),
+              ('Changed lately', 'check by hand', '610 KB', False),
+              ('May hold game saves', 'never ticked for you', '2 KB', False),
+              ('Caches and temp files', 'rebuild themselves', '739 MB', False))
+    for i, (name, note, size, tick) in enumerate(groups):
+        y = 188 + i * 48
+        s += f'<rect x="544" y="{y}" width="276" height="40" rx="8" fill="{DEEP}" stroke="{HAIR}"/>'
+        s += f'<rect x="556" y="{y + 13}" width="14" height="14" rx="3" fill="none" stroke="{SEC if tick else HAIR}"/>'
+        if tick:
+            s += (f'<g opacity="0">{blink(6, 0.3, 1)}<rect x="556" y="{y + 13}" width="14" height="14" rx="3" fill="{AMBER}"/>'
+                  + icon('check', 557, y + 14, 12, DEEP) + '</g>')
+        s += t(580, y + 18, name, size=13, fill=TEXT if tick else SEC) + mono(580, y + 33, note, size=11)
+        s += mono(808, y + 25, size, fill=TEXT if tick else MUTED, anchor='end')
+    s += f'<g opacity="0">{blink(6, 0.4, 1)}{wire("M832 208 H848 V272 H860", 1.8, 0)}</g>'
+    s += card(860, 224, 92, 96)
+    s += icon('trash', 894, 240, 24, SEC)
+    s += t(906, 288, 'Recycle', size=13, weight=500, anchor='middle') + t(906, 306, 'Bin', size=13, weight=500, anchor='middle')
+    s += mono(906, 344, 'only what', anchor='middle') + mono(906, 360, 'you tick', anchor='middle')
+    return s
+
+
 # ---------------------------------------------------------------- OmniOS
 def omnios():
     s = header('OmniOS', 'C++20 · Qt 6 / QML · Arch Linux',
@@ -445,7 +491,7 @@ def netflix():
     return s
 
 
-SLIDES = [audiodesk, castdesk, headroom, knobhub, knobapps, sensorpanel, omnios, netflix]
+SLIDES = [audiodesk, castdesk, headroom, knobhub, knobapps, sensorpanel, leftovers, omnios, netflix]
 
 
 # ---------------------------------------------------------------- tiles and counts

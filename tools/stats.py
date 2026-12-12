@@ -16,6 +16,7 @@ from carousel import AMBER, HAIR, MUTED, PANEL, RAISED, SEC, TEXT, USER, esc, ic
 # The projects in the README's Projects list, in its order: (repository, badge file name, in progress)
 PROJECTS = [('AudioDesk', 'audiodesk', False), ('CastDesk', 'castdesk', False), ('Headroom', 'headroom', False),
             ('KnobHub', 'knobhub', True), ('KnobHub-Apps', 'knobhub-apps', False), ('SensorPanel', 'sensorpanel', False),
+            ('Leftovers', 'leftovers', False),
             ('OmniOS', 'omnios', True), ('Edge_5.1_Audio_Netflix', 'netflix-51', False)]
 NOT_IN_LANGUAGES = {USER}  # the profile repository's own tools aren't project code
 
