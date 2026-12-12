@@ -10,7 +10,7 @@
 
 </div>
 
-Full stack developer with 4+ years of production web applications in Node.js, TypeScript, React and Python. Outside work I build Windows apps, hardware and an operating system.
+Full stack developer with 5+ years of production web applications in Node.js, TypeScript, React and Python. Outside work I build Windows apps, hardware and an operating system.
 
 ## Projects
 

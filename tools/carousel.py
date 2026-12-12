@@ -536,7 +536,7 @@ def counts_line(st):
     """The live counts under the name on the banner, with the LED that marks live things."""
     s_word = 'star' if st['stars'] == 1 else 'stars'
     f_word = 'follower' if st['followers'] == 1 else 'followers'
-    return led(52, 283) + mono(64, 288, f"{st['stars']} {s_word} · {st['followers']} {f_word} on GitHub", size=13, fill=SEC)
+    return led(52, 272) + mono(64, 277, f"{st['stars']} {s_word} · {st['followers']} {f_word} on GitHub", size=13, fill=SEC)
 
 
 # ---------------------------------------------------------------- assembly
