@@ -19,6 +19,15 @@ PROJECTS = [('AudioDesk', 'audiodesk', False), ('CastDesk', 'castdesk', False), 
             ('Leftovers', 'leftovers', False),
             ('OmniOS', 'omnios', True), ('Edge_5.1_Audio_Netflix', 'netflix-51', False)]
 NOT_IN_LANGUAGES = {USER}  # the profile repository's own tools aren't project code
+# Extensions in the VS Code stores: (badge file name, store, extension ID, the count each store shows on its page)
+STORES = [('headroom-marketplace', 'VS Code Marketplace', 'shyam-sangeeth.headroom-for-claude-code', 'installs'),
+          ('headroom-openvsx', 'Open VSX', 'shyam-sangeeth.headroom-for-claude-code', 'downloads')]
+# The stores' marks (24 x 24, filled), from Simple Icons: VS Code from version 12, the last one that has it
+LOGOS = {'VS Code Marketplace': 'M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 '
+                                '.326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 '
+                                '1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178'
+                                '-5.448v10.896z',
+         'Open VSX': 'M3.12 0h8.86l4.421 7.667H7.56Zm3.892 8.685h8.86l-4.42 7.648h-8.86Zm9.976 0 4.42 7.648L16.988 24l-4.42-7.667Z'}
 
 
 def gql(query, **variables):
@@ -58,6 +67,21 @@ def fetch():
                 days[day['date']] = day['contributionCount']
         start = end
     return d, days, now.date()
+
+
+def store_count(store, ext_id):
+    """The installs the Marketplace page shows (not its raw download count, which includes updates), or Open VSX's downloads."""
+    if store == 'Open VSX':
+        url = 'https://open-vsx.org/api/' + ext_id.replace('.', '/', 1)
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'profile-stats'}), timeout=60) as r:
+            return int(json.load(r)['downloadCount'])
+    body = json.dumps({'filters': [{'criteria': [{'filterType': 7, 'value': ext_id}]}], 'flags': 0x100}).encode()
+    req = urllib.request.Request('https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery', data=body,
+                                 headers={'Content-Type': 'application/json', 'Accept': 'application/json;api-version=7.2-preview.1',
+                                          'User-Agent': 'profile-stats'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        ext = json.load(r)['results'][0]['extensions'][0]
+    return int(next(st['value'] for st in ext['statistics'] if st['statisticName'] == 'install'))
 
 
 # ---------------------------------------------------------------- drawing
@@ -222,6 +246,24 @@ def badge(repo, wip):
     return s + '</svg>\n'
 
 
+def store_badge(store, count, word):
+    """A small tag in the same style: the download icon and the count, then the store's mark (its name is in the title)."""
+    cw = 7.2
+    figure = f'{num(count)} {word[:-1] if count == 1 else word}'
+    parts = [(28 + len(figure) * cw, lambda x: icon('download', x + 8, 4, 12, MUTED) + mono(x + 24, 14, figure, fill=TEXT)),
+             (28, lambda x: f'<path transform="translate({x + 8:.1f} 4) scale(0.5)" fill="{SEC}" d="{LOGOS[store]}"/>')]
+    w = round(sum(p[0] for p in parts))
+    s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 20" width="{w}" height="20"><title>{esc(figure + " on " + store)}</title>'
+         f'<rect x="0.5" y="0.5" width="{w - 1}" height="19" rx="6" fill="{PANEL}" stroke="{HAIR}"/>')
+    x = 0
+    for i, (pw, draw) in enumerate(parts):
+        if i:
+            s += f'<line x1="{x:.1f}" y1="5" x2="{x:.1f}" y2="15" stroke="{HAIR}"/>'
+        s += draw(x)
+        x += pw
+    return s + '</svg>\n'
+
+
 def build(repo_dir):
     d, days, today = fetch()
     root = Path(repo_dir)
@@ -234,6 +276,11 @@ def build(repo_dir):
         if name not in by_name:
             raise SystemExit(f'{name} is not among the public repositories')
         files[f'badges/{fname}.svg'] = badge(by_name[name], wip)
+    for fname, store, ext_id, word in STORES:
+        try:
+            files[f'badges/{fname}.svg'] = store_badge(store, store_count(store, ext_id), word)
+        except Exception as e:  # a store being down shouldn't stop the rest: keep its last badge
+            print(f'{store}: {e}; keeping badges/{fname}.svg')
     for path, svg in files.items():
         (root / path).write_text(svg, encoding='utf-8', newline='\n')
     print(f'{len(files)} files written')
