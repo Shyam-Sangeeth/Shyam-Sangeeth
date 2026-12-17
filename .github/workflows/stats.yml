@@ -1,6 +1,6 @@
 name: Update stats
 
-# Every hour: rebuilds the banner counts, the stats cards and the project badges, and commits only when something changed.
+# Every hour: rebuilds the stats cards, the project badges and order, and the banner, and commits only when something changed.
 # Also runs when the tools change, so new cards appear straight away.
 on:
   schedule:
@@ -23,13 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Banner counts
-        run: python3 tools/carousel.py . --stats
+      # First, since it saves the projects' order (by stars) that the banner uses
+      - name: Stats cards, badges and project order
+        run: python3 tools/stats.py .
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Stats cards and badges
-        run: python3 tools/stats.py .
+      - name: Banner counts
+        run: python3 tools/carousel.py . --stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

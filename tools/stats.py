@@ -1,4 +1,5 @@
-"""Builds the GitHub stats cards (cards/*.svg) and the project badges (badges/*.svg) in the banner's style.
+"""Builds the GitHub stats cards (cards/*.svg) and the project badges (badges/*.svg) in the banner's style, and puts the
+count badges (downloads, installs, users) in the README.
 
 Usage: python tools/stats.py .   (run from the repo folder; needs GITHUB_TOKEN, since GitHub's GraphQL API needs a token)
 The hourly workflow runs it with the workflow's own token, which sees public activity only.
@@ -6,27 +7,56 @@ The hourly workflow runs it with the workflow's own token, which sees public act
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from carousel import AMBER, HAIR, MUTED, PANEL, RAISED, SEC, TEXT, USER, esc, icon, led, mono, t  # noqa: E402
+from carousel import AMBER, HAIR, MUTED, PANEL, RAISED, SEC, STATS, TEXT, USER, esc, icon, led, mono, t  # noqa: E402
 
-# The projects in the README's Projects list, in its order: (repository, badge file name, in progress)
+# The projects: (repository, badge file name, in progress). The README, tiles and banner show them by stars (see sort_projects).
 PROJECTS = [('AudioDesk', 'audiodesk', False), ('CastDesk', 'castdesk', False), ('Headroom', 'headroom', False),
             ('KnobHub', 'knobhub', True), ('KnobHub-Apps', 'knobhub-apps', False), ('SensorPanel', 'sensorpanel', False),
             ('Leftovers', 'leftovers', False),
             ('OmniOS', 'omnios', True), ('Edge_5.1_Audio_Netflix', 'netflix-51', False)]
+# How the banner's alt text names a project, where that isn't its repository name
+ALT_NAMES = {'KnobHub': 'Knob Hub', 'KnobHub-Apps': 'Knob Hub Apps', 'Edge_5.1_Audio_Netflix': 'Netflix 5.1 Surround'}
 NOT_IN_LANGUAGES = {USER}  # the profile repository's own tools aren't project code
-# Extensions in the VS Code stores: (badge file name, store, extension ID, the count each store shows on its page)
-STORES = [('headroom-marketplace', 'VS Code Marketplace', 'shyam-sangeeth.headroom-for-claude-code', 'installs'),
-          ('headroom-openvsx', 'Open VSX', 'shyam-sangeeth.headroom-for-claude-code', 'downloads')]
+# Count badges after each project's stars badge: its GitHub release downloads, then these stores. A count of 0 is left
+# out. Each store: (store, extension ID, the word for the count its page shows, its page)
+STORES = {'headroom': [('VS Code Marketplace', 'shyam-sangeeth.headroom-for-claude-code', 'installs',
+                        'https://marketplace.visualstudio.com/items?itemName=shyam-sangeeth.headroom-for-claude-code'),
+                       ('Open VSX', 'shyam-sangeeth.headroom-for-claude-code', 'downloads',
+                        'https://open-vsx.org/extension/shyam-sangeeth/headroom-for-claude-code')],
+          'netflix-51': [('Edge Add-ons', 'binkliomfaficonojepgobcoekpfapnj', 'users',
+                          'https://microsoftedge.microsoft.com/addons/detail/51-surround-for-netflix/binkliomfaficonojepgobcoekpfapnj')]}
+SLUGS = {'GitHub': 'github', 'VS Code Marketplace': 'marketplace', 'Open VSX': 'openvsx', 'Edge Add-ons': 'edge'}
+TOOLTIPS = {'GitHub': 'Downloads of the GitHub releases', 'VS Code Marketplace': 'Installs on the VS Code Marketplace',
+            'Open VSX': 'Downloads on Open VSX', 'Edge Add-ons': 'Users on Microsoft Edge Add-ons'}
 # The stores' marks (24 x 24, filled), from Simple Icons: VS Code from version 12, the last one that has it
 LOGOS = {'VS Code Marketplace': 'M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 '
                                 '.326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 '
                                 '1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178'
                                 '-5.448v10.896z',
+         'GitHub': 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724'
+                   '-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 '
+                   '1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22'
+                   '-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285'
+                   '-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 '
+                   '2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+         'Edge Add-ons': 'M21.86 17.86q.14 0 .25.12.1.13.1.25t-.11.33l-.32.46-.43.53-.44.5q-.21.25-.38.42l-.22.23q-.58.53-1.34 1.04-.76.51-1.6.9'
+                         '1-.86.4-1.74.64t-1.67.24q-.9 0-1.69-.28-.8-.28-1.48-.78-.68-.5-1.22-1.17-.53-.66-.92-1.44-.38-.77-.58-1.6-.2-.83-.2-1.'
+                         '67 0-1 .32-1.96.33-.97.87-1.8.14.95.55 1.77.41.82 1.02 1.5.6.68 1.38 1.21.78.54 1.64.9.86.36 1.77.56.92.2 1.8.2 1.12 0'
+                         ' 2.18-.24 1.06-.23 2.06-.72l.2-.1.2-.05zm-15.5-1.27q0 1.1.27 2.15.27 1.06.78 2.03.51.96 1.24 1.77.74.82 1.66 1.4-1.47-'
+                         '.2-2.8-.74-1.33-.55-2.48-1.37-1.15-.83-2.08-1.9-.92-1.07-1.58-2.33T.36 14.94Q0 13.54 0 12.06q0-.81.32-1.49.31-.68.83-1'
+                         '.23.53-.55 1.2-.96.66-.4 1.35-.66.74-.27 1.5-.39.78-.12 1.55-.12.7 0 1.42.1.72.12 1.4.35.68.23 1.32.57.63.35 1.16.83-.'
+                         '35 0-.7.07-.33.07-.65.23v-.02q-.63.28-1.2.74-.57.46-1.05 1.04-.48.58-.87 1.26-.38.67-.65 1.39-.27.71-.42 1.44-.15.72-.'
+                         '15 1.38zM11.96.06q1.7 0 3.33.39 1.63.38 3.07 1.15 1.43.77 2.62 1.93 1.18 1.16 1.98 2.7.49.94.76 1.96.28 1 .28 2.08 0 .'
+                         '89-.23 1.7-.24.8-.69 1.48-.45.68-1.1 1.22-.64.53-1.45.88-.54.24-1.11.36-.58.13-1.16.13-.42 0-.97-.03-.54-.03-1.1-.12-.'
+                         '55-.1-1.05-.28-.5-.19-.84-.5-.12-.09-.23-.24-.1-.16-.1-.33 0-.15.16-.35.16-.2.35-.5.2-.28.36-.68.16-.4.16-.95 0-1.06-.'
+                         '4-1.96-.4-.91-1.06-1.64-.66-.74-1.52-1.28-.86-.55-1.79-.89-.84-.3-1.72-.44-.87-.14-1.76-.14-1.55 0-3.06.45T.94 7.55q.7'
+                         '1-1.74 1.81-3.13 1.1-1.38 2.52-2.35Q6.68 1.1 8.37.58q1.7-.52 3.58-.52Z',
          'Open VSX': 'M3.12 0h8.86l4.421 7.667H7.56Zm3.892 8.685h8.86l-4.42 7.648h-8.86Zm9.976 0 4.42 7.648L16.988 24l-4.42-7.667Z'}
 
 
@@ -70,7 +100,25 @@ def fetch():
 
 
 def store_count(store, ext_id):
-    """The installs the Marketplace page shows (not its raw download count, which includes updates), or Open VSX's downloads."""
+    """The downloads of every file in a repository's GitHub releases, the installs the Marketplace page shows (not its raw
+    download count, which includes updates), Open VSX's downloads, or the users the Edge Add-ons page shows."""
+    if store == 'Edge Add-ons':
+        url = 'https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/' + ext_id
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'profile-stats'}), timeout=60) as r:
+            return int(json.load(r)['activeInstallCount'])
+    if store == 'GitHub':
+        total, page = 0, 1
+        while True:
+            url = f'https://api.github.com/repos/{USER}/{ext_id}/releases?per_page=100&page={page}'
+            headers = {'User-Agent': 'profile-stats', 'Accept': 'application/vnd.github+json'}
+            if os.environ.get('GITHUB_TOKEN'):
+                headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+                releases = json.load(r)
+            total += sum(a['download_count'] for rel in releases for a in rel['assets'])
+            if len(releases) < 100:
+                return total
+            page += 1
     if store == 'Open VSX':
         url = 'https://open-vsx.org/api/' + ext_id.replace('.', '/', 1)
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'profile-stats'}), timeout=60) as r:
@@ -247,10 +295,11 @@ def badge(repo, wip):
 
 
 def store_badge(store, count, word):
-    """A small tag in the same style: the download icon and the count, then the store's mark (its name is in the title)."""
+    """A small tag in the same style: the download icon (people, for users) and the count, then the store's mark (its name
+    is in the title)."""
     cw = 7.2
     figure = f'{num(count)} {word[:-1] if count == 1 else word}'
-    parts = [(28 + len(figure) * cw, lambda x: icon('download', x + 8, 4, 12, MUTED) + mono(x + 24, 14, figure, fill=TEXT)),
+    parts = [(28 + len(figure) * cw, lambda x: icon('users' if word == 'users' else 'download', x + 8, 4, 12, MUTED) + mono(x + 24, 14, figure, fill=TEXT)),
              (28, lambda x: f'<path transform="translate({x + 8:.1f} 4) scale(0.5)" fill="{SEC}" d="{LOGOS[store]}"/>')]
     w = round(sum(p[0] for p in parts))
     s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 20" width="{w}" height="20"><title>{esc(figure + " on " + store)}</title>'
@@ -276,14 +325,92 @@ def build(repo_dir):
         if name not in by_name:
             raise SystemExit(f'{name} is not among the public repositories')
         files[f'badges/{fname}.svg'] = badge(by_name[name], wip)
-    for fname, store, ext_id, word in STORES:
-        try:
-            files[f'badges/{fname}.svg'] = store_badge(store, store_count(store, ext_id), word)
-        except Exception as e:  # a store being down shouldn't stop the rest: keep its last badge
-            print(f'{store}: {e}; keeping badges/{fname}.svg')
     for path, svg in files.items():
         (root / path).write_text(svg, encoding='utf-8', newline='\n')
     print(f'{len(files)} files written')
+    totals = count_badges(root)
+    sort_projects(root, {name: by_name[name]['stargazerCount'] for name, _, _ in PROJECTS}, totals)
+
+
+def count_badges(root):
+    """Writes each project's count badges and puts them in the README between its markers, leaving out counts of 0.
+    When a count can't be fetched, the last badge stays. Returns each project's counts added up."""
+    readme = (root / 'README.md').read_text(encoding='utf-8')
+    totals = {}
+    for name, fname, _ in PROJECTS:
+        sources = [('GitHub', name, 'downloads', f'https://github.com/{USER}/{name}/releases')] + STORES.get(fname, [])
+        tags = []
+        totals[name] = 0
+        for store, ext_id, word, page in sources:
+            path = root / f'badges/{fname}-{SLUGS[store]}.svg'
+            try:
+                n = store_count(store, ext_id)
+            except Exception as e:  # a store being down shouldn't stop the rest
+                print(f'{name} on {store}: {e}; keeping {path.name}')
+                n = None
+                if path.exists():  # its last count still counts towards the order
+                    totals[name] += int(re.search(r'<title>([\d,]+)', path.read_text(encoding='utf-8')).group(1).replace(',', ''))
+            if n == 0:
+                path.unlink(missing_ok=True)
+                continue
+            if n:
+                totals[name] += n
+                path.write_text(store_badge(store, n, word), encoding='utf-8', newline='\n')
+            if path.exists():
+                tip = TOOLTIPS[store]
+                tags.append(f' <a href="{page}"><img src="badges/{path.name}" height="20" align="top" alt="{tip}" title="{tip}"></a>')
+        marker = re.compile(f'(<!-- counts:{re.escape(fname)} -->).*?(<!-- /counts -->)')
+        if not marker.search(readme):
+            raise SystemExit(f'README.md has no <!-- counts:{fname} --> marker')
+        readme = marker.sub(lambda m: m.group(1) + ''.join(tags) + m.group(2), readme)
+    (root / 'README.md').write_text(readme, encoding='utf-8', newline='\n')
+    return totals
+
+
+def sort_projects(root, stars, totals):
+    """Most stars first, then most downloads, installs and users added up, then the order of PROJECTS. Saves the order
+    in tools/stats.json for carousel.py (banner cards and slides), and puts the README's tiles, Projects list and banner
+    alt text in it."""
+    names = [name for name, _, _ in PROJECTS]
+    order = sorted(names, key=lambda n: (-stars[n], -totals[n], names.index(n)))
+    stats_file = root / STATS
+    saved = json.loads(stats_file.read_text(encoding='utf-8')) if stats_file.exists() else {}
+    stats_file.write_text(json.dumps({**saved, 'order': order}, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print('order: ' + ', '.join(f'{n} ({stars[n]}, {totals[n]})' for n in order))
+
+    readme = (root / 'README.md').read_text(encoding='utf-8')
+    rank = {n: i for i, n in enumerate(order)}
+
+    def by_order(items, what):
+        repos = [repo for repo, _ in items]
+        if sorted(repos) != sorted(names):
+            raise SystemExit(f'README.md: the {what} are {repos}, not the projects in PROJECTS')
+        return [text for _, text in sorted(items, key=lambda it: rank[it[0]])]
+
+    # the tiles under the banner, three to a row
+    tile = re.compile(f'<a href="https://github.com/{USER}/([^"]+)"><img src="tiles/[^>]*></a>')
+    m = re.search(r'(<p align="center">\n)(.*?)(\n</p>)', readme, re.S)
+    tiles = by_order([(t.group(1), t.group(0)) for t in tile.finditer(m.group(2))], 'tiles')
+    rows = '<br>\n'.join(' '.join(tiles[i:i + 3]) for i in range(0, len(tiles), 3))
+    readme = readme[:m.start(2)] + rows + readme[m.end(2):]
+
+    # the Projects list: one block (title line and description) per project
+    start = readme.index('## Projects\n') + len('## Projects\n')
+    end = readme.index('\n## ', start)
+    blocks = readme[start:end].strip('\n').split('\n\n')
+    title = re.compile(rf'\*\*\[[^\]]+\]\(https://github.com/{USER}/([^)]+)\)\*\*')
+    keyed = []
+    for b in blocks:
+        t = title.match(b)
+        if not t:
+            raise SystemExit(f'README.md: a block in Projects has no project title: {b[:60]}')
+        keyed.append((t.group(1), b))
+    readme = readme[:start] + '\n' + '\n\n'.join(by_order(keyed, 'Projects blocks')) + '\n' + readme[end:]
+
+    # the banner's alt text names the slides in order
+    alt = ', '.join(ALT_NAMES.get(n, n) for n in order[:-1]) + ' and ' + ALT_NAMES.get(order[-1], order[-1])
+    readme = re.sub(r'(a slide for each project \()[^)]*(\))', lambda a: a.group(1) + alt + a.group(2), readme, count=1)
+    (root / 'README.md').write_text(readme, encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

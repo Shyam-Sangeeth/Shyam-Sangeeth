@@ -1,4 +1,15 @@
 {
   "followers": 4,
-  "stars": 48
+  "stars": 48,
+  "order": [
+    "KnobHub",
+    "CastDesk",
+    "Edge_5.1_Audio_Netflix",
+    "Headroom",
+    "SensorPanel",
+    "AudioDesk",
+    "KnobHub-Apps",
+    "OmniOS",
+    "Leftovers"
+  ]
 }

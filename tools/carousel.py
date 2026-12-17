@@ -3,6 +3,7 @@ and tiles/*.svg (a small link tile per project, for the row under the carousel).
 
 Usage: python tools/carousel.py . [--stats] [--slides-to <dir>]   (run from the repo folder)
 --stats fetches the follower and star counts into tools/stats.json first; without it the saved counts are used.
+The projects (banner cards, slides and tiles) follow the order stats.py saved in tools/stats.json: most stars first.
 --slides-to also writes each slide alone (slide-N.svg) for checking the layout.
 
 Style: graphite panels, three text tones, one amber accent. Amber marks the main signal in a diagram and,
@@ -44,6 +45,8 @@ ICONS = {
     'speaker': ['M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z', 'M12 10a4 4 0 1 0 0 8a4 4 0 1 0 0-8',
                 'M12 6h.01'],
     'arrow': ['M7 7h10v10', 'M7 17 17 7'],
+    'users': ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8', 'M22 21v-2a4 4 0 0 0-3-3.87',
+              'M16 3.13a4 4 0 0 1 0 7.75'],
     'download': ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5', 'M12 15V3'],
     'terminal': ['m4 17 6-6-6-6', 'M12 19h8'],
     'windows': ['M3 3h8v8H3z', 'M13 3h8v8h-8z', 'M3 13h8v8H3z', 'M13 13h8v8h-8z'],
@@ -58,13 +61,14 @@ ICONS = {
                'L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z'],
 }
 
-# The projects, in the README's order: (name, repository, icon, one line)
+# The projects: (name, repository, icon, one line). Shown in the order saved in tools/stats.json; this order is the fallback.
 PROJECTS = [('AudioDesk', 'AudioDesk', 'audio', 'Sonar helper'), ('CastDesk', 'CastDesk', 'cast', 'YouTube to your PC'),
             ('Headroom', 'Headroom', 'gauge', 'Claude Code usage'), ('Knob Hub', 'KnobHub', 'knob', 'ESP32-S3 PC knob'),
             ('Knob Hub Apps', 'KnobHub-Apps', 'grid', 'Apps for the knob'), ('SensorPanel', 'SensorPanel', 'activity', 'PC sensor screens'),
             ('Leftovers', 'Leftovers', 'folder', 'Old app folders'),
             ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Edge_5.1_Audio_Netflix', 'speaker', 'Netflix in Edge')]
 TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'leftovers', 'omnios', 'netflix-51']
+WIP = {'KnobHub', 'OmniOS'}  # in progress: the LED on their banner cards (stats.py's PROJECTS says the same for the badges)
 
 
 def esc(s):
@@ -495,6 +499,26 @@ def netflix():
 SLIDES = [audiodesk, castdesk, headroom, knobhub, knobapps, sensorpanel, leftovers, omnios, netflix]
 
 
+def ordered(stats):
+    """(project, tile file, slide) for each project, in the saved order; projects missing from it go last."""
+    order = stats.get('order', [])
+    rows = list(zip(PROJECTS, TILE_FILES, SLIDES))
+    return sorted(rows, key=lambda r: order.index(r[0][1]) if r[0][1] in order else len(order) + rows.index(r))
+
+
+def banner_cards(rows):
+    """The Projects panel on the banner: two columns of cards, an odd last one centred."""
+    s = ''
+    for i, ((name, repo, ic, line), _, _) in enumerate(rows):
+        x = 638 if i == len(rows) - 1 and i % 2 == 0 else 536 + (i % 2) * 204
+        y = 76 + (i // 2) * 64
+        s += card(x, y, 196, 56, rx=8, fill=PANEL) + icon(ic, x + 16, y + 19) + t(x + 44, y + 25, name, weight=500)
+        s += mono(x + 44, y + 43, line)
+        if repo in WIP:
+            s += led(x + 180, y + 16, 3)
+    return s
+
+
 # ---------------------------------------------------------------- tiles and counts
 def tile(name, ic):
     """A quiet link tile: icon, name, and an arrow that says it leads somewhere."""
@@ -506,7 +530,7 @@ def tile(name, ic):
 def build_tiles(repo):
     out = Path(repo) / 'tiles'
     out.mkdir(exist_ok=True)
-    for (name, _, ic, _), fname in zip(PROJECTS, TILE_FILES):
+    for (name, _, ic, _), fname in zip(PROJECTS, TILE_FILES):  # one file each, so the order doesn't matter here
         (out / f'{fname}.svg').write_text(tile(name, ic), encoding='utf-8', newline='\n')
     print(f'{out}: {len(PROJECTS)} tiles')
 
@@ -570,14 +594,16 @@ def build(repo, slides_to=None, fetch=False):
     build_tiles(repo)
     stats_file = Path(repo) / STATS
     if fetch:
-        stats = fetch_stats()
+        saved = json.loads(stats_file.read_text(encoding='utf-8')) if stats_file.exists() else {}
+        stats = {**saved, **fetch_stats()}  # keeps the order stats.py saved
         stats_file.write_text(json.dumps(stats, indent=2) + '\n', encoding='utf-8', newline='\n')
     else:
         stats = json.loads(stats_file.read_text(encoding='utf-8'))
     print(f'stats: {stats["stars"]} stars, {stats["followers"]} followers')
-    bbody += counts_line(stats)
+    rows = ordered(stats)
+    bbody += banner_cards(rows) + counts_line(stats)
     defs = bdefs + f'<clipPath id="view"><rect width="{W}" height="{H}"/></clipPath>'
-    slides = [f'<g>{frame()}{fn()}</g>' for fn in SLIDES]
+    slides = [f'<g>{frame()}{fn()}</g>' for _, _, fn in rows]
     n = len(slides) + 1  # banner + projects
     strip_kf, total = keyframes('strip', -W, n, -W * n)
     dot_gap = 16
