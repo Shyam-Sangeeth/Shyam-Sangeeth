@@ -82,7 +82,7 @@ def fetch():
       repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
         totalCount
         nodes { name stargazerCount releases { totalCount } latestRelease { tagName }
-                languages(first: 20, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } } } } } }''',
+                languages(first: 20, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } } } } }''',
             login=USER, **{'from': year_start.isoformat(), 'to': now.isoformat()})['user']
     # every day since the account was made, a year at a time (the API's limit per query)
     days = {}
@@ -198,9 +198,30 @@ def figures_card(d, days, today):
     return s + '</svg>\n'
 
 
+def luminance(hex_color):
+    def channel(c):
+        c = int(c, 16) / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (channel(hex_color[i:i + 2]) for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def visible(hex_color, bg=PANEL, ratio=3.0):
+    """GitHub's colour for a language, lightened towards white only as far as it needs to stand out from the card
+    (3:1, the contrast for graphics): PowerShell's navy and C's grey would vanish otherwise."""
+    rgb = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+    for k in range(21):
+        mixed = '#' + ''.join(f'{round(c + (255 - c) * k / 20):02x}' for c in rgb)
+        if (luminance(mixed) + 0.05) / (luminance(bg) + 0.05) >= ratio:
+            return mixed
+    return '#ffffff'
+
+
 def languages_card(d):
-    """A ranked list with thin bars; each project counts the same, so one large repository can't take over."""
+    """A ranked list with thin bars in each language's GitHub colour; each project counts the same, so one large
+    repository can't take over."""
     total = {}
+    colors = {}
     for r in d['repositories']['nodes']:
         if r['name'] in NOT_IN_LANGUAGES:
             continue
@@ -209,6 +230,7 @@ def languages_card(d):
         for e in edges:
             n = e['node']['name']
             total[n] = total.get(n, 0) + e['size'] / size
+            colors[n] = e['node'].get('color')
     allsize = sum(total.values()) or 1
     ranked = sorted(total.items(), key=lambda kv: -kv[1])[:6]
     w, h = 312, 288
@@ -217,10 +239,12 @@ def languages_card(d):
     for i, (n, v) in enumerate(ranked):
         frac = v / allsize
         y = 80 + i * 32
-        s += t(24, y, n, size=13) + mono(w - 24, y, f'{frac * 100:.1f}%', fill=SEC, anchor='end')
+        color = visible(colors[n]) if colors.get(n) else MUTED  # a language without a GitHub colour stays grey
+        s += f'<circle cx="28" cy="{y - 4.5}" r="4" fill="{color}"/>'
+        s += t(40, y, n, size=13) + mono(w - 24, y, f'{frac * 100:.1f}%', fill=SEC, anchor='end')
         bw = (w - 48) * frac / top
         s += f'<rect x="24" y="{y + 8}" width="{w - 48}" height="3" rx="1.5" fill="{RAISED}"/>'
-        s += f'<rect x="24" y="{y + 8}" width="{max(bw, 2):.1f}" height="3" rx="1.5" fill="{AMBER if i == 0 else MUTED}"/>'
+        s += f'<rect x="24" y="{y + 8}" width="{max(bw, 2):.1f}" height="3" rx="1.5" fill="{color}"/>'
     return s + '</svg>\n'
 
 
