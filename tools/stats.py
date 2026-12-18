@@ -35,7 +35,7 @@ STORES = {'headroom': [('VS Code Marketplace', 'shyam-sangeeth.headroom-for-clau
                           'https://chromewebstore.google.com/detail/51-surround-for-netflix/cllnkgdfinglhhajmjnjohpinioklfde')]}
 SLUGS = {'GitHub': 'github', 'VS Code Marketplace': 'marketplace', 'Open VSX': 'openvsx', 'Edge Add-ons': 'edge',
          'Chrome Web Store': 'chrome'}
-TOOLTIPS = {'GitHub': 'Downloads of the GitHub releases', 'VS Code Marketplace': 'Installs on the VS Code Marketplace',
+TOOLTIPS = {'GitHub': 'Downloads of all GitHub releases', 'VS Code Marketplace': 'Installs on the VS Code Marketplace',
             'Open VSX': 'Downloads on Open VSX', 'Edge Add-ons': 'Users on Microsoft Edge Add-ons',
             'Chrome Web Store': 'Users on the Chrome Web Store'}
 # The stores' marks (24 x 24, filled), from Simple Icons: VS Code from version 12, the last one that has it
