@@ -319,11 +319,11 @@ def badge(repo, wip):
 
 
 def store_badge(store, count, word):
-    """A small tag in the same style: the download icon (people, for users) and the count, then the store's mark (its name
-    is in the title)."""
+    """A small tag in the same style: the download icon (people, for users) and the bare count, then the store's mark. The
+    word and the store's name are in the title."""
     cw = 7.2
     figure = f'{num(count)} {word[:-1] if count == 1 else word}'
-    parts = [(28 + len(figure) * cw, lambda x: icon('users' if word == 'users' else 'download', x + 8, 4, 12, MUTED) + mono(x + 24, 14, figure, fill=TEXT)),
+    parts = [(32 + len(num(count)) * cw, lambda x: icon('users' if word == 'users' else 'download', x + 8, 4, 12, MUTED) + mono(x + 24, 14, num(count), fill=TEXT)),
              (28, lambda x: f'<path transform="translate({x + 8:.1f} 4) scale(0.5)" fill="{SEC}" d="{LOGOS[store]}"/>')]
     w = round(sum(p[0] for p in parts))
     s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 20" width="{w}" height="20"><title>{esc(figure + " on " + store)}</title>'
