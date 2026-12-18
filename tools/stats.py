@@ -30,10 +30,14 @@ STORES = {'headroom': [('VS Code Marketplace', 'shyam-sangeeth.headroom-for-clau
                        ('Open VSX', 'shyam-sangeeth.headroom-for-claude-code', 'downloads',
                         'https://open-vsx.org/extension/shyam-sangeeth/headroom-for-claude-code')],
           'netflix-51': [('Edge Add-ons', 'binkliomfaficonojepgobcoekpfapnj', 'users',
-                          'https://microsoftedge.microsoft.com/addons/detail/51-surround-for-netflix/binkliomfaficonojepgobcoekpfapnj')]}
-SLUGS = {'GitHub': 'github', 'VS Code Marketplace': 'marketplace', 'Open VSX': 'openvsx', 'Edge Add-ons': 'edge'}
+                          'https://microsoftedge.microsoft.com/addons/detail/51-surround-for-netflix/binkliomfaficonojepgobcoekpfapnj'),
+                         ('Chrome Web Store', 'cllnkgdfinglhhajmjnjohpinioklfde', 'users',
+                          'https://chromewebstore.google.com/detail/51-surround-for-netflix/cllnkgdfinglhhajmjnjohpinioklfde')]}
+SLUGS = {'GitHub': 'github', 'VS Code Marketplace': 'marketplace', 'Open VSX': 'openvsx', 'Edge Add-ons': 'edge',
+         'Chrome Web Store': 'chrome'}
 TOOLTIPS = {'GitHub': 'Downloads of the GitHub releases', 'VS Code Marketplace': 'Installs on the VS Code Marketplace',
-            'Open VSX': 'Downloads on Open VSX', 'Edge Add-ons': 'Users on Microsoft Edge Add-ons'}
+            'Open VSX': 'Downloads on Open VSX', 'Edge Add-ons': 'Users on Microsoft Edge Add-ons',
+            'Chrome Web Store': 'Users on the Chrome Web Store'}
 # The stores' marks (24 x 24, filled), from Simple Icons: VS Code from version 12, the last one that has it
 LOGOS = {'VS Code Marketplace': 'M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 '
                                 '.326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 '
@@ -57,7 +61,11 @@ LOGOS = {'VS Code Marketplace': 'M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.2
                          '55-.1-1.05-.28-.5-.19-.84-.5-.12-.09-.23-.24-.1-.16-.1-.33 0-.15.16-.35.16-.2.35-.5.2-.28.36-.68.16-.4.16-.95 0-1.06-.'
                          '4-1.96-.4-.91-1.06-1.64-.66-.74-1.52-1.28-.86-.55-1.79-.89-.84-.3-1.72-.44-.87-.14-1.76-.14-1.55 0-3.06.45T.94 7.55q.7'
                          '1-1.74 1.81-3.13 1.1-1.38 2.52-2.35Q6.68 1.1 8.37.58q1.7-.52 3.58-.52Z',
-         'Open VSX': 'M3.12 0h8.86l4.421 7.667H7.56Zm3.892 8.685h8.86l-4.42 7.648h-8.86Zm9.976 0 4.42 7.648L16.988 24l-4.42-7.667Z'}
+         'Open VSX': 'M3.12 0h8.86l4.421 7.667H7.56Zm3.892 8.685h8.86l-4.42 7.648h-8.86Zm9.976 0 4.42 7.648L16.988 24l-4.42-7.667Z',
+         'Chrome Web Store': ('M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.4'
+                              '7A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.'
+                              '166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1'
+                              '.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z')}
 
 
 def gql(query, **variables):
@@ -101,7 +109,17 @@ def fetch():
 
 def store_count(store, ext_id):
     """The downloads of every file in a repository's GitHub releases, the installs the Marketplace page shows (not its raw
-    download count, which includes updates), Open VSX's downloads, or the users the Edge Add-ons page shows."""
+    download count, which includes updates), Open VSX's downloads, or the users the Edge Add-ons or Chrome Web Store page
+    shows. The Chrome Web Store has no API: its page embeds the listing's data, with the user count at [0][14], which stays
+    empty until the store publishes a count for a new listing (counted as 0, so the badge is left out)."""
+    if store == 'Chrome Web Store':
+        with urllib.request.urlopen(urllib.request.Request('https://chromewebstore.google.com/detail/' + ext_id,
+                                                           headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
+            page = r.read().decode('utf-8')
+        data = re.search(r"AF_initDataCallback\(\{key: 'ds:0'.*?data:(\[.*?\]), sideChannel", page, re.S)
+        if not data:
+            raise ValueError('no listing data on the page')
+        return int(json.loads(data.group(1))[0][14] or 0)
     if store == 'Edge Add-ons':
         url = 'https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/' + ext_id
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'profile-stats'}), timeout=60) as r:
