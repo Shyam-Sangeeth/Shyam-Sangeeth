@@ -66,7 +66,7 @@ PROJECTS = [('AudioDesk', 'AudioDesk', 'audio', 'Sonar helper'), ('CastDesk', 'C
             ('Headroom', 'Headroom', 'gauge', 'Claude Code usage'), ('Knob Hub', 'KnobHub', 'knob', 'ESP32-S3 PC knob'),
             ('Knob Hub Apps', 'KnobHub-Apps', 'grid', 'Apps for the knob'), ('SensorPanel', 'SensorPanel', 'activity', 'PC sensor screens'),
             ('Leftovers', 'Leftovers', 'folder', 'Old app folders'),
-            ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Edge_5.1_Audio_Netflix', 'speaker', 'Netflix in Edge')]
+            ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Netflix-5.1-Surround', 'speaker', 'Edge and Chrome')]
 TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'leftovers', 'omnios', 'netflix-51']
 WIP = {'KnobHub', 'OmniOS'}  # in progress: the LED on their banner cards (stats.py's PROJECTS says the same for the badges)
 
@@ -464,8 +464,8 @@ def omnios():
 
 # ---------------------------------------------------------------- Netflix 5.1
 def netflix():
-    s = header('Netflix 5.1 Surround for Edge', 'JavaScript · browser extension',
-               'Netflix plays in stereo on desktop; this Edge extension turns on its 5.1 surround audio, in Edge and the Netflix app')
+    s = header('Netflix 5.1 Surround', 'JavaScript · browser extension',
+               'Netflix plays in stereo on desktop; this extension turns on its 5.1 surround audio, in Edge, Chrome and the Netflix app')
     s += card(48, 152, 232, 240)
     s += title_in(64, 180, 'Audio')
     for i, (name, on) in enumerate((('English', False), ('English (5.1)', True), ('Hindi (5.1)', False), ('Tamil (5.1)', False))):
