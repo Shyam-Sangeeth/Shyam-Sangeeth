@@ -55,6 +55,9 @@ ICONS = {
     'file': ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z', 'M14 2v4a2 2 0 0 0 2 2h4'],
     'folder': ['M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'],
     'trash': ['M3 6h18', 'M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6', 'M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'],
+    'flame': ['M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0'
+              'c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'],
+    'droplet': ['M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'],
     'puzzle': ['M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414'
                'L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0'
                'L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414'
@@ -66,9 +69,11 @@ PROJECTS = [('AudioDesk', 'AudioDesk', 'audio', 'Sonar helper'), ('CastDesk', 'C
             ('Headroom', 'Headroom', 'gauge', 'Claude Code usage'), ('Knob Hub', 'KnobHub', 'knob', 'ESP32-S3 PC knob'),
             ('Knob Hub Apps', 'KnobHub-Apps', 'grid', 'Apps for the knob'), ('SensorPanel', 'SensorPanel', 'activity', 'PC sensor screens'),
             ('Leftovers', 'Leftovers', 'folder', 'Old app folders'),
-            ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Netflix-5.1-Surround', 'speaker', 'Edge and Chrome')]
-TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'leftovers', 'omnios', 'netflix-51']
-WIP = {'KnobHub', 'OmniOS'}  # in progress: the LED on their banner cards (stats.py's PROJECTS says the same for the badges)
+            ('OmniOS', 'OmniOS', 'gamepad', 'Arch gaming OS'), ('5.1 Surround', 'Netflix-5.1-Surround', 'speaker', 'Edge and Chrome'),
+            ('Water Tank Sensor', 'WaterTankSensor', 'droplet', 'Level and pump'), ('LPG Sensor Stand', 'LPGSensorStand', 'flame', 'Gas left at home')]
+TILE_FILES = ['audiodesk', 'castdesk', 'headroom', 'knobhub', 'knobhub-apps', 'sensorpanel', 'leftovers', 'omnios', 'netflix-51', 'water-tank',
+              'lpg-stand']
+WIP = {'KnobHub', 'OmniOS', 'LPGSensorStand'}  # in progress: the LED on their banner cards (stats.py's PROJECTS says the same for the badges)
 
 
 def esc(s):
@@ -496,7 +501,93 @@ def netflix():
     return s
 
 
-SLIDES = [audiodesk, castdesk, headroom, knobhub, knobapps, sensorpanel, leftovers, omnios, netflix]
+# ---------------------------------------------------------------- Water Tank Sensor
+def watertank():
+    s = header('Water Tank Sensor', 'C++ · Arduino Nano · ESP-01 · Home Assistant',
+               'Shows how full the water tank is, and lets Home Assistant start and stop the pump')
+    # the tank: the water rises while the pump runs (first half) and falls again
+    s += f'<rect x="100" y="148" width="64" height="12" rx="4" fill="{RAISED}" stroke="{HAIR}"/>'
+    s += card(56, 160, 152, 208, rx=16, fill=DEEP)
+    s += ('<clipPath id="wtclip"><rect x="60" y="164" width="144" height="200" rx="12"/></clipPath>'
+          f'<g clip-path="url(#wtclip)"><rect x="60" y="272" width="144" height="200" fill="{RAISED}"/>'
+          f'<rect x="60" y="272" width="144" height="2" fill="{SEC}"/>'
+          '<animateTransform attributeName="transform" type="translate" values="0 0;0 -72;0 -72;0 0" keyTimes="0;0.5;0.55;1" '
+          'dur="6s" repeatCount="indefinite"/></g>')
+    s += f'<path d="M80 164 V236" stroke="{MUTED}" stroke-width="1.5"/><circle cx="80" cy="240" r="5" fill="{PANEL}" stroke="{SEC}" stroke-width="1.5"/>'
+    s += mono(94, 244, 'float switch') + mono(76, 350, 'pressure sensor')
+    s += f'<rect x="60" y="340" width="10" height="14" rx="2" fill="{PANEL}" stroke="{SEC}" stroke-width="1.5"/>'
+    # the pump and its pipe
+    s += f'<path d="M272 316 V184 H208" fill="none" stroke="{HAIR}" stroke-width="8" stroke-linejoin="round"/>'
+    s += f'<g>{blink(6, 0, 0.5)}{wire("M272 316 V184 H208", 1.4, 0, AMBER, base=False)}</g>'
+    s += f'<rect x="258" y="232" width="28" height="28" rx="6" fill="{CARD}" stroke="{HAIR}"/>' + icon('gauge', 264, 238, 16, SEC)
+    s += f'<circle cx="272" cy="340" r="24" fill="{CARD}" stroke="{HAIR}" stroke-width="1.5"/><path d="M264 351 L272 328 L280 351Z" fill="{SEC}"/>'
+    s += f'<g>{blink(6, 0, 0.5)}<circle cx="272" cy="340" r="24" fill="none" stroke="{AMBER}" stroke-width="1.5"/></g>'
+    s += t(132, 396, 'Tank', size=13, fill=MUTED, anchor='middle') + t(272, 396, 'Pump', size=13, fill=MUTED, anchor='middle')
+    s += wire('M286 246 H356', 1.8)
+    s += card(356, 152, 208, 184)
+    s += title_in(372, 180, 'Nano and ESP-01') + mono(372, 200, 'a reading every 10 s')
+    for i, name in enumerate(('Level, 0 to 100%', 'Full or not', 'Is water coming in?', 'Litres pumped')):
+        y = 232 + i * 26
+        s += f'<circle cx="376" cy="{y - 4}" r="3" fill="{MUTED}"/>' + t(388, y, name, size=13)
+    s += wire('M564 232 H640', 1.8, -0.6) + mono(602, 220, 'MQTT', anchor='middle')
+    s += card(640, 144, 312, 248)
+    s += title_in(656, 172, 'Home Assistant') + mono(936, 172, 'automations', anchor='end')
+    s += t(656, 204, 'Water level', size=14)
+    s += (f'<rect x="656" y="212" width="280" height="8" rx="4" fill="{RAISED}"/><rect x="656" y="212" width="168" height="8" rx="4" fill="{AMBER}">'
+          '<animate attributeName="width" values="168;260;260;168" keyTimes="0;0.5;0.55;1" dur="6s" repeatCount="indefinite"/></rect>')
+    rules = (('Tank low', 'pump on', AMBER, (0, 0.5)), ('Tank full', 'pump off', GREEN, (0.5, 1)), ('No water', 'pump off, try later', RED, None))
+    for i, (what, then, col, on) in enumerate(rules):
+        y = 236 + i * 48
+        s += f'<rect x="656" y="{y}" width="280" height="40" rx="8" fill="{DEEP}" stroke="{HAIR}"/>'
+        s += f'<circle cx="672" cy="{y + 20}" r="4" fill="{col if on is None else RAISED}"/>'
+        if on:
+            start = 1 if on[0] == 0 else 0
+            s += f'<g opacity="{start}">{blink(6, *on)}<circle cx="672" cy="{y + 20}" r="4" fill="{col}"/></g>'
+        s += t(686, y + 25, what, size=13) + mono(924, y + 24, then, fill=SEC, anchor='end')
+    s += wire('M640 364 H296', 2.4, -1.0) + mono(468, 356, 'Wi-Fi relay: on, off', anchor='middle')
+    return s
+
+
+# ---------------------------------------------------------------- LPG Sensor Stand
+def lpgstand():
+    s = header('LPG Sensor Stand', 'ESP-01 · OpenSCAD · KiCad',
+               'A stand that measures how much gas is left in a cooking gas cylinder, in two ways', wip=True)
+    # the cylinder on its stand
+    s += f'<rect x="140" y="144" width="56" height="20" rx="6" fill="none" stroke="{HAIR}" stroke-width="3"/>'
+    s += card(88, 160, 160, 168, rx=36, fill=DEEP)
+    s += ('<clipPath id="lpgclip"><rect x="92" y="164" width="152" height="160" rx="32"/></clipPath>'
+          f'<g clip-path="url(#lpgclip)"><rect x="92" y="228" width="152" height="160" fill="{RAISED}"/><rect x="92" y="228" width="152" height="2" fill="{SEC}"/>'
+          '<animateTransform attributeName="transform" type="translate" values="0 0;0 48;0 48;0 0" keyTimes="0;0.8;0.94;1" '
+          'dur="12s" repeatCount="indefinite"/></g>')
+    for i in range(3):
+        s += (f'<path d="M{156 - i * 8} {312 - i * 12} Q168 {302 - i * 12} {180 + i * 8} {312 - i * 12}" fill="none" stroke="{AMBER}" stroke-width="2" '
+              f'stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.2;0.5;1" dur="2s" '
+              f'begin="{i * 0.25}s" repeatCount="indefinite"/></path>')
+    s += f'<rect x="154" y="330" width="28" height="14" rx="3" fill="{CARD}" stroke="{AMBER}" stroke-width="1.5"/>'
+    s += f'<rect x="64" y="346" width="208" height="10" rx="3" fill="{RAISED}" stroke="{HAIR}"/>'
+    for x in (72, 232):
+        s += f'<rect x="{x}" y="358" width="32" height="12" rx="3" fill="{CARD}" stroke="{SEC}" stroke-width="1.5"/>'
+    s += t(168, 396, 'Cylinder on its stand', size=13, fill=MUTED, anchor='middle')
+    s += wire('M182 337 H312 V216 H384', 2.4) + mono(326, 204, 'height')
+    s += wire('M264 364 H340 V304 H384', 2.4, -1.0, SEC) + mono(326, 384, 'weight')
+    s += card(384, 160, 200, 192)
+    s += title_in(400, 188, 'ESP-01 board') + mono(400, 208, 'outside the cylinder')
+    s += title_in(400, 244, 'Ultrasonic sensor', 13) + mono(400, 262, 'height of the liquid')
+    s += title_in(400, 298, 'Four load cells', 13) + mono(400, 316, 'weight of the cylinder')
+    s += wire('M584 256 H648', 1.8, -0.6) + mono(616, 244, 'Wi-Fi', anchor='middle')
+    s += card(648, 144, 304, 248)
+    s += title_in(664, 172, 'Home Assistant') + mono(936, 172, 'planned', anchor='end')
+    circ = 2 * math.pi * 56
+    s += f'<circle cx="800" cy="264" r="56" fill="none" stroke="{RAISED}" stroke-width="10"/>'
+    s += (f'<circle cx="800" cy="264" r="56" fill="none" stroke="{AMBER}" stroke-width="10" stroke-linecap="round" stroke-dasharray="{circ:.1f}" '
+          f'stroke-dashoffset="{circ * 0.4:.1f}" transform="rotate(-90 800 264)"><animate attributeName="stroke-dashoffset" '
+          f'values="{circ * 0.4:.1f};{circ * 0.7:.1f};{circ * 0.7:.1f};{circ * 0.4:.1f}" keyTimes="0;0.8;0.94;1" dur="12s" repeatCount="indefinite"/></circle>')
+    s += t(800, 262, 'Gas', size=16, weight=500, anchor='middle') + t(800, 282, 'left', size=16, weight=500, anchor='middle')
+    s += mono(800, 352, 'worked out from', anchor='middle') + mono(800, 370, 'height and weight', anchor='middle')
+    return s
+
+
+SLIDES = [audiodesk, castdesk, headroom, knobhub, knobapps, sensorpanel, leftovers, omnios, netflix, watertank, lpgstand]
 
 
 def ordered(stats):
@@ -509,11 +600,13 @@ def ordered(stats):
 def banner_cards(rows):
     """The Projects panel on the banner: two columns of cards, an odd last one centred."""
     s = ''
+    h = 56 if len(rows) <= 10 else 45  # a sixth row only fits with lower cards
     for i, ((name, repo, ic, line), _, _) in enumerate(rows):
         x = 638 if i == len(rows) - 1 and i % 2 == 0 else 536 + (i % 2) * 204
-        y = 76 + (i // 2) * 64
-        s += card(x, y, 196, 56, rx=8, fill=PANEL) + icon(ic, x + 16, y + 19) + t(x + 44, y + 25, name, weight=500)
-        s += mono(x + 44, y + 43, line)
+        y = 76 + (i // 2) * (h + 8)
+        mid = y + h / 2
+        s += card(x, y, 196, h, rx=8, fill=PANEL) + icon(ic, x + 16, mid - 9) + t(x + 44, mid - 3, name, weight=500)
+        s += mono(x + 44, mid + 14, line)
         if repo in WIP:
             s += led(x + 180, y + 16, 3)
     return s

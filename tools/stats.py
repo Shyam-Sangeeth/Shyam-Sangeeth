@@ -19,9 +19,11 @@ from carousel import AMBER, HAIR, MUTED, PANEL, RAISED, SEC, STATS, TEXT, USER, 
 PROJECTS = [('AudioDesk', 'audiodesk', False), ('CastDesk', 'castdesk', False), ('Headroom', 'headroom', False),
             ('KnobHub', 'knobhub', True), ('KnobHub-Apps', 'knobhub-apps', False), ('SensorPanel', 'sensorpanel', False),
             ('Leftovers', 'leftovers', False),
-            ('OmniOS', 'omnios', True), ('Netflix-5.1-Surround', 'netflix-51', False)]
+            ('OmniOS', 'omnios', True), ('Netflix-5.1-Surround', 'netflix-51', False),
+            ('WaterTankSensor', 'water-tank', False), ('LPGSensorStand', 'lpg-stand', True)]
 # How the banner's alt text names a project, where that isn't its repository name
-ALT_NAMES = {'KnobHub': 'Knob Hub', 'KnobHub-Apps': 'Knob Hub Apps', 'Netflix-5.1-Surround': 'Netflix 5.1 Surround'}
+ALT_NAMES = {'KnobHub': 'Knob Hub', 'KnobHub-Apps': 'Knob Hub Apps', 'Netflix-5.1-Surround': 'Netflix 5.1 Surround',
+             'WaterTankSensor': 'Water Tank Sensor', 'LPGSensorStand': 'LPG Sensor Stand'}
 NOT_IN_LANGUAGES = {USER}  # the profile repository's own tools aren't project code
 # Count badges after each project's stars badge: its GitHub release downloads, then these stores. A count of 0 is left
 # out. Each store: (store, extension ID, the word for the count its page shows, its page)

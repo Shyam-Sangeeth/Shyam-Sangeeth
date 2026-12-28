@@ -1,11 +1,12 @@
 <div align="center">
 
-<a href="#"><img src="projects-carousel.svg" width="100%" alt="Shyam Sangeeth, full stack developer, with his projects; then a slide for each project (CastDesk, Knob Hub, Netflix 5.1 Surround, Headroom, SensorPanel, AudioDesk, Knob Hub Apps, OmniOS and Leftovers) with an animated diagram of how it works"/></a>
+<a href="#"><img src="projects-carousel.svg" width="100%" alt="Shyam Sangeeth, full stack developer, with his projects; then a slide for each project (CastDesk, Knob Hub, Netflix 5.1 Surround, Headroom, SensorPanel, AudioDesk, Knob Hub Apps, OmniOS, Leftovers, LPG Sensor Stand and Water Tank Sensor) with an animated diagram of how it works"/></a>
 
 <p align="center">
 <a href="https://github.com/Shyam-Sangeeth/CastDesk"><img src="tiles/castdesk.svg" width="190" alt="CastDesk" title="CastDesk"></a> <a href="https://github.com/Shyam-Sangeeth/KnobHub"><img src="tiles/knobhub.svg" width="190" alt="Knob Hub" title="Knob Hub"></a> <a href="https://github.com/Shyam-Sangeeth/Netflix-5.1-Surround"><img src="tiles/netflix-51.svg" width="190" alt="Netflix 5.1 Surround" title="Netflix 5.1 Surround"></a><br>
 <a href="https://github.com/Shyam-Sangeeth/Headroom"><img src="tiles/headroom.svg" width="190" alt="Headroom" title="Headroom"></a> <a href="https://github.com/Shyam-Sangeeth/SensorPanel"><img src="tiles/sensorpanel.svg" width="190" alt="SensorPanel" title="SensorPanel"></a> <a href="https://github.com/Shyam-Sangeeth/AudioDesk"><img src="tiles/audiodesk.svg" width="190" alt="AudioDesk" title="AudioDesk"></a><br>
-<a href="https://github.com/Shyam-Sangeeth/KnobHub-Apps"><img src="tiles/knobhub-apps.svg" width="190" alt="Knob Hub Apps" title="Knob Hub Apps"></a> <a href="https://github.com/Shyam-Sangeeth/OmniOS"><img src="tiles/omnios.svg" width="190" alt="OmniOS" title="OmniOS"></a> <a href="https://github.com/Shyam-Sangeeth/Leftovers"><img src="tiles/leftovers.svg" width="190" alt="Leftovers" title="Leftovers"></a>
+<a href="https://github.com/Shyam-Sangeeth/KnobHub-Apps"><img src="tiles/knobhub-apps.svg" width="190" alt="Knob Hub Apps" title="Knob Hub Apps"></a> <a href="https://github.com/Shyam-Sangeeth/OmniOS"><img src="tiles/omnios.svg" width="190" alt="OmniOS" title="OmniOS"></a> <a href="https://github.com/Shyam-Sangeeth/Leftovers"><img src="tiles/leftovers.svg" width="190" alt="Leftovers" title="Leftovers"></a><br>
+<a href="https://github.com/Shyam-Sangeeth/LPGSensorStand"><img src="tiles/lpg-stand.svg" width="190" alt="LPG Sensor Stand" title="LPG Sensor Stand"></a> <a href="https://github.com/Shyam-Sangeeth/WaterTankSensor"><img src="tiles/water-tank.svg" width="190" alt="Water Tank Sensor" title="Water Tank Sensor"></a>
 </p>
 
 </div>
@@ -41,6 +42,12 @@ A gaming operating system built on Arch Linux. It boots from USB into a KDE Plas
 **[Leftovers](https://github.com/Shyam-Sangeeth/Leftovers)** · C#, WPF, Windows &nbsp;<a href="https://github.com/Shyam-Sangeeth/Leftovers/releases/latest"><img src="badges/leftovers.svg" height="20" align="top" alt="GitHub stars and latest release" title="GitHub stars and latest release"></a><!-- counts:leftovers --> <a href="https://github.com/Shyam-Sangeeth/Leftovers/releases"><img src="badges/leftovers-github.svg" height="20" align="top" alt="Downloads of all GitHub releases" title="Downloads of all GitHub releases"></a><!-- /counts --><br>
 Finds the folders that uninstalled apps leave behind in AppData, ProgramData and Program Files. For each folder it checks whether anything still uses it: installed programs, Store apps, running programs, services, startup entries, shortcuts, PATH and VS Code extensions. It sorts them into groups, from left by uninstalled apps to changed lately, game saves and caches. It never suggests game saves or anything it can't be sure of, and it moves only the folders you tick to the Recycle Bin.
 
+**[LPG Sensor Stand](https://github.com/Shyam-Sangeeth/LPGSensorStand)** · ESP-01, OpenSCAD, KiCad &nbsp;<a href="https://github.com/Shyam-Sangeeth/LPGSensorStand/stargazers"><img src="badges/lpg-stand.svg" height="20" align="top" alt="GitHub stars, still in progress" title="GitHub stars, still in progress"></a><!-- counts:lpg-stand --><!-- /counts --><br>
+A stand that measures how much gas is left in a cooking gas cylinder, in two ways: an ultrasonic sensor under the cylinder reads the height of the liquid, and four load cells weigh it. Nothing goes inside the cylinder. The [build guide](https://shyam-sangeeth.github.io/LPGSensorStand/), in English and Malayalam, has the 3D-printed parts, the circuit board and the shopping list. **Work in progress:** the design is done, and the software is still to be written.
+
+**[Water Tank Sensor](https://github.com/Shyam-Sangeeth/WaterTankSensor)** · C++, Arduino Nano, ESP-01, Home Assistant &nbsp;<a href="https://github.com/Shyam-Sangeeth/WaterTankSensor/stargazers"><img src="badges/water-tank.svg" height="20" align="top" alt="GitHub stars" title="GitHub stars"></a><!-- counts:water-tank --><!-- /counts --><br>
+Shows in Home Assistant how full a water tank is, whether water is coming in and how much the pump delivered. Home Assistant uses that to start the pump when the tank runs low, and to stop it when the tank is full or no water comes. The [build guide](https://shyam-sangeeth.github.io/WaterTankSensor/), in English and Malayalam, covers the wiring, the circuit board, a printed box, the programs and the automations.
+
 ## GitHub stats
 
 <p align="center">
@@ -66,4 +73,4 @@ Finds the folders that uninstalled apps leave behind in AppData, ProgramData and
 ## 🌱 Outside work
 
 - 👀 Interested in PC audio, IoT, game development and OS development
-- 🎮 Currently building Knob Hub and OmniOS
+- 🎮 Currently building Knob Hub, OmniOS and the LPG sensor stand
